@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>グルメ好きのデータ分析担当@GAFA｜都内カウンター鮨ランチ 探索ダッシュボード</title>
-  <meta name="description" content="グルメ好きのデータ分析担当@GAFAが、都内220店舗超から厳選した現役ランチ21店（0.8〜1.5万円・14品前後以上）をGoogleマップ×食べログ直近レビュー385件の経験ベイズ縮小推定で可視化したインタラクティブ・ダッシュボード。" />
-  <meta property="og:title" content="グルメ好きのデータ分析担当@GAFA｜都内カウンター鮨ランチ 探索ダッシュボード" />
-  <meta property="og:description" content="220+ Tokyo sushi spots screened → 21 verified active lunch counters (¥8k–¥15k) analyzed via Beta-Binomial Empirical Bayes shrinkage across 385 recent reviews." />
+  <meta name="description" content="グルメ好きのデータ分析担当@GAFAが、都内220店舗超から厳選した現役ランチTOP 20（0.8〜1.5万円・14品前後以上）をGoogleマップ×食べログ直近レビュー365件の経験ベイズ縮小推定で可視化したインタラクティブ・ダッシュボード。" />
+  <meta property="og:title" content="グルメ好きのデータ分析担当@GAFA｜都内カウンター鮨ランチ TOP 20 探索ダッシュボード" />
+  <meta property="og:description" content="220+ Tokyo sushi spots screened → Top 20 verified active lunch counters (¥8k–¥15k) analyzed via Beta-Binomial Empirical Bayes shrinkage across 365 recent reviews." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
   <link href="https://fonts.bunny.net/css?family=cinzel:600,700|shippori-mincho-b1:600,700,800|zen-kaku-gothic-new:400,500,700&display=swap" rel="stylesheet" />
@@ -572,7 +572,7 @@
           <div class="legend" id="scatter-legend"></div>
         </div>
         <div class="svg-wrap">
-          <svg id="scatter" viewBox="0 0 660 390" role="img" aria-label="Tokyo Sushi Lunch 21-Shop Position Map"></svg>
+          <svg id="scatter" viewBox="0 0 660 390" role="img" aria-label="Tokyo Sushi Lunch Top 20 Position Map"></svg>
         </div>
       </div>
 
@@ -606,7 +606,7 @@
   </div>
 
   <script>
-    const P0 = 271 / 385; // 0.703896...
+    const P0 = 265 / 365; // 0.726027...
     const M = 5;
 
     const I18N = {
@@ -619,11 +619,11 @@
         pillBudget: "0.8〜1.5万円 × 14品前後以上",
         pillAudit: "2026年12月 現役ランチ監査済",
         heroTitle: "グルメ好きのデータ分析担当@GAFA<br />都内カウンター鮨ランチ 探索ダッシュボード",
-        heroSub: "都内 220 店舗超を 5 エリア並列でスクリーニングし、2026 年現在ランチ現役の独立系・名店 21 店舗を抽出。食べログ単体に偏らないよう、<strong>Google マップ評価と食べログ総合を横断した 2 媒体基礎スコア（60%）</strong>と、食べログ直近最大 20 件の採点付きレビュー計 385 件に対する <strong>Beta-Binomial 経験ベイズ縮小推定（40%｜p₀ = 70.4%, m = 5）</strong> を統合した個人探索プロジェクトです。",
-        heroMeta: `<span>分析対象：<strong>現役ランチ 21 店舗</strong>（参考・対象外 2 店）</span><span>観測レビュー総数：<strong>385 件</strong>（うち 4.0 以上 271 件）</span><span>企画・制作：<strong><a href="https://www.instagram.com/hiro__log/" target="_blank" rel="noopener">@hiro__log</a></strong></span>`,
+        heroSub: "都内 220 店舗超を 5 エリア並列でスクリーニングし、2026 年現在ランチ現役の独立系・名店 TOP 20 を抽出。食べログ単体に偏らないよう、<strong>Google マップ評価と食べログ総合を横断した 2 媒体基礎スコア（60%）</strong>と、食べログ直近最大 20 件の採点付きレビュー計 365 件に対する <strong>Beta-Binomial 経験ベイズ縮小推定（40%｜p₀ = 72.6%, m = 5）</strong> を統合した個人探索プロジェクトです。",
+        heroMeta: `<span>分析対象：<strong>現役ランチ TOP 20</strong>（参考・対象外 2 店）</span><span>観測レビュー総数：<strong>365 件</strong>（うち 4.0 以上 265 件）</span><span>企画・制作：<strong><a href="https://www.instagram.com/hiro__log/" target="_blank" rel="noopener">@hiro__log</a></strong></span>`,
         authorNote: `<div><strong class="serif" style="color:var(--gold);margin-right:8px;">🍣 実際の鮨好きとしての実食メモ（@hiro__log）</strong><span>神 8 のうち <strong>銀座 鼓空・鮨 桂太・鮨 和紀・鮨 野儀</strong> は訪問済み。データ順位とは別に、実食ベースの個人的なイチオシは <strong>鮨 野儀</strong> です。そして今回の分析結果を受けて、近日 <strong>銀座 鮨 守</strong> にも訪問予定（実食レポは Instagram にて公開予定）！</span></div>`,
         kpi1Label: "全体プール平均（経験事前平均 p₀）",
-        kpi1Val: `70.4% <span style="font-size:12px;font-weight:500;color:var(--muted);">(271/385件)</span>`,
+        kpi1Val: `72.6% <span style="font-size:12px;font-weight:500;color:var(--muted);">(265/365件)</span>`,
         kpi1Note: "母数が少ない店ほど p₀ 方向へ縮小推定（m = 5）",
         kpi2Label: "直近 20/20（100%）記録店",
         kpi2Val: "銀座 鼓空・鮨 桂太",
@@ -640,12 +640,12 @@
         modeValue: "［コスパ重視］",
         presets: { standard: "標準 60/40", balanced: "バランス 70/30", booking: "予約しやすさ重視", value: "コスパ重視" },
         filterLabel: "条件フィルタ：",
-        filters: { all: "全 21 店舗", "s-tier": "上位 8 強（神 8）", weekday: "平日ランチ可", weekend: "土日祝ランチ可", under10k: "1 万円以下", reliable: "観測数 n ≥ 14", item14: "14 品枠を含む" },
+        filters: { all: "全 20 店舗", "s-tier": "上位 8 強（神 8）", weekday: "平日ランチ可", weekend: "土日祝ランチ可", under10k: "1 万円以下", reliable: "観測数 n ≥ 14", item14: "14 品枠を含む" },
         scatterTitle: "ポジションマップ：経験ベイズ 4.0+ 事後平均 × 昼コスパ＆予約現実性",
         scatterSub: "右上ほど「直近の無加重 4.0+ 比率が高く、かつ昼コスパ・予約現実性も高い」傾向（各点クリックで詳細表示）",
         scatterLegend: `<span><span class="dot" style="background:var(--gold);"></span>神 8（上位 8 店）</span><span><span class="dot" style="background:var(--mid);"></span>9 位以下（n ≥ 14）</span><span><span class="dot" style="background:var(--small);"></span>小サンプル（n &lt; 10）</span>`,
         scatterZone: "上位8強（神8）集中ゾーン",
-        scatterP0: "プール平均 p₀ = 70.4%",
+        scatterP0: "プール平均 p₀ = 72.6%",
         scatterAxisX: "昼コスパ＋予約現実性スコア（C + D）→",
         scatterAxisY: "経験ベイズ 4.0+ 事後平均 →",
         tableTitle: "探索スコア一覧（行タップで上の詳細カードへ反映）",
@@ -682,7 +682,7 @@
           </p>
           <div class="formula mono">
             p̂ᵢ = (kᵢ + m · p₀) / (nᵢ + m)<br />
-            p₀ = 271 / 385 ≈ 0.7039, &nbsp; m = 5<br />
+            p₀ = 265 / 365 ≈ 0.7260, &nbsp; m = 5<br />
             Scoreᵢ = (1 − w) · Baseᵢ + w · (100 · p̂ᵢ) &nbsp; [標準 w = 0.40]
           </div>
           <p style="margin:0;font-size:12px;color:var(--muted);">
@@ -692,7 +692,7 @@
         methodRight: `
           <h3 class="serif" style="margin:0 0 6px;font-size:15px;">データ解釈・監査に関する補足</h3>
           <p style="margin:0 0 8px;font-size:12.5px;color:var(--muted);">
-            本ページの 21 店舗はいずれも高い実力を持つ名店・注目店であり、食べログ直近 20 件の 4.0+ 比率が控えめに出ている店舗でも、ミシュラン評価や Google マップで極めて高い支持を得ているケースが多く見られます。媒体ごとの評価者層・期待値の違いとしてお楽しみください。
+            本ページの 20 店舗はいずれも高い実力を持つ名店・注目店であり、食べログ直近 20 件の 4.0+ 比率が控えめに出ている店舗でも、ミシュラン評価や Google マップで極めて高い支持を得ているケースが多く見られます。媒体ごとの評価者層・期待値の違いとしてお楽しみください。
           </p>
           <p style="margin:0 0 8px;font-size:12.5px;color:var(--muted);">
             <strong>小サンプル店舗の扱い：</strong>鮨 たけなみ（2/3・2026年7月屋号変更）、鮨処 しし（4/8・2026年春より二番手新体制）は採点母数が少ない段階のため、縮小推定による参考値として掲載しています。
@@ -719,11 +719,11 @@
         pillBudget: "¥8k–¥15k · ~14+ Courses",
         pillAudit: "Active Lunch Audited · Dec 2026",
         heroTitle: "Foodie Data Analyst @GAFA<br />Tokyo Counter Sushi Lunch Dashboard",
-        heroSub: "Screened 220+ Tokyo counter sushi spots across 5 districts and audited 21 active independent/notable lunch counters (¥8,000–¥15,000, ~14+ courses). To avoid relying on Tabelog alone, this model blends a <strong>dual-platform baseline integrating Google Maps and Tabelog (60%)</strong> with <strong>Beta-Binomial Empirical Bayes shrinkage on 385 most-recent rated reviews (40% | p₀ = 70.4%, m = 5)</strong>.",
-        heroMeta: `<span>Cohort: <strong>21 Active Lunch Spots</strong> (2 ref/excluded)</span><span>Observed Reviews: <strong>385</strong> (271 rated ≥ 4.0)</span><span>Created by: <strong><a href="https://www.instagram.com/hiro__log/" target="_blank" rel="noopener">@hiro__log</a></strong></span>`,
+        heroSub: "Screened 220+ Tokyo counter sushi spots across 5 districts and audited the Top 20 active independent/notable lunch counters (¥8,000–¥15,000, ~14+ courses). To avoid relying on Tabelog alone, this model blends a <strong>dual-platform baseline integrating Google Maps and Tabelog (60%)</strong> with <strong>Beta-Binomial Empirical Bayes shrinkage on 365 most-recent rated reviews (40% | p₀ = 72.6%, m = 5)</strong>.",
+        heroMeta: `<span>Cohort: <strong>Top 20 Active Lunch Spots</strong> (2 ref/excluded)</span><span>Observed Reviews: <strong>365</strong> (265 rated ≥ 4.0)</span><span>Created by: <strong><a href="https://www.instagram.com/hiro__log/" target="_blank" rel="noopener">@hiro__log</a></strong></span>`,
         authorNote: `<div><strong class="serif" style="color:var(--gold);margin-right:8px;">🍣 Real Diner Notes (@hiro__log)</strong><span>I've already dined at 4 of the Top 8 (<strong>Ginza Kokuu, Sushi Keita, Sushi Kazuki, Sushi Nogi</strong>). Separate from the model scores, my personal favorite is <strong>Sushi Nogi</strong>. Inspired by these results, I'm visiting <strong>Ginza Sushi Mamoru</strong> next (review coming soon on Instagram)!</span></div>`,
         kpi1Label: "Pooled Empirical Prior (p₀)",
-        kpi1Val: `70.4% <span style="font-size:12px;font-weight:500;color:var(--muted);">(271/385)</span>`,
+        kpi1Val: `72.6% <span style="font-size:12px;font-weight:500;color:var(--muted);">(265/365)</span>`,
         kpi1Note: "Shrinks low-n shops smoothly toward p₀ (m = 5)",
         kpi2Label: "Perfect 20/20 (100%) Recent Share",
         kpi2Val: "Ginza Kokuu · Sushi Keita",
@@ -740,12 +740,12 @@
         modeValue: "[Value Focus]",
         presets: { standard: "Default 60/40", balanced: "Balanced 70/30", booking: "Booking Ease", value: "Lunch Value" },
         filterLabel: "Filter:",
-        filters: { all: "All 21 Spots", "s-tier": "Top 8 (S-Tier)", weekday: "Weekday Lunch", weekend: "Weekend Lunch", under10k: "Under ¥10,000", reliable: "Sample n ≥ 14", item14: "14-Course Tier" },
+        filters: { all: "All 20 Spots", "s-tier": "Top 8 (S-Tier)", weekday: "Weekday Lunch", weekend: "Weekend Lunch", under10k: "Under ¥10,000", reliable: "Sample n ≥ 14", item14: "14-Course Tier" },
         scatterTitle: "Position Map: Empirical Bayes 4.0+ Posterior vs. Lunch Value & Booking Ease",
         scatterSub: "Upper-right = stronger recent ≥ 4.0 share + better lunch value & booking access (click any dot for details)",
         scatterLegend: `<span><span class="dot" style="background:var(--gold);"></span>Top 8 (S-Tier)</span><span><span class="dot" style="background:var(--mid);"></span>Rank #9+ (n ≥ 14)</span><span><span class="dot" style="background:var(--small);"></span>Small Sample (n &lt; 10)</span>`,
         scatterZone: "Top-8 (S-Tier) Cluster Zone",
-        scatterP0: "Pooled Prior p₀ = 70.4%",
+        scatterP0: "Pooled Prior p₀ = 72.6%",
         scatterAxisX: "Lunch Value + Booking Ease Score (C + D) →",
         scatterAxisY: "Empirical Bayes 4.0+ Posterior →",
         tableTitle: "Exploratory Ranking Table (click any row to inspect)",
@@ -782,7 +782,7 @@
           </p>
           <div class="formula mono">
             p̂ᵢ = (kᵢ + m · p₀) / (nᵢ + m)<br />
-            p₀ = 271 / 385 ≈ 0.7039, &nbsp; m = 5<br />
+            p₀ = 265 / 365 ≈ 0.7260, &nbsp; m = 5<br />
             Scoreᵢ = (1 − w) · Baseᵢ + w · (100 · p̂ᵢ) &nbsp; [Default w = 0.40]
           </div>
           <p style="margin:0;font-size:12px;color:var(--muted);">
@@ -792,7 +792,7 @@
         methodRight: `
           <h3 class="serif" style="margin:0 0 6px;font-size:15px;">Interpretation &amp; Audit Notes</h3>
           <p style="margin:0 0 8px;font-size:12.5px;color:var(--muted);">
-            All 21 restaurants are well-regarded counters. Even spots with lower recent unweighted ≥ 4.0 shares on Tabelog often carry Michelin stars or 4.5–4.9 ratings on Google Maps—reflecting differences in reviewer demographics, expectations, and scoring scales across platforms.
+            All 20 restaurants are well-regarded counters. Even spots with lower recent unweighted ≥ 4.0 shares on Tabelog often carry Michelin stars or 4.5–4.9 ratings on Google Maps—reflecting differences in reviewer demographics, expectations, and scoring scales across platforms.
           </p>
           <p style="margin:0 0 8px;font-size:12.5px;color:var(--muted);">
             <strong>Small-Sample Reference Shops:</strong> Sushi Takenami (2/3, rebranded Jul 2026) and Sushidokoro Shishi (4/8, 2nd-chef regime since spring 2026) have small review counts and are shown via Empirical Bayes shrinkage as reference values.
@@ -824,8 +824,8 @@
         other: "Googleマップ 4.3〜4.9", otherEn: "Google Maps 4.3–4.9",
         days: "月〜土（日祝休）", daysEn: "Mon–Sat (Closed Sun/Hol)",
         book: "一休 / 公式 / OMAKASE JE", bookEn: "Ikkyu / Official / OMAKASE JE",
-        note: "2026年1月開業・檜7席カウンター。事前順位20位から直近20/20（100%）の観測結果で+17位急浮上しTOP 3入り。食べログ総合点（3.1〜3.5台）との差が大きく、夜36,300円に対し昼13,200円（サなし・64% OFF）という構成も光る。",
-        noteEn: "Opened Jan 2026; 7-seat hinoki counter. Jumps +17 spots from pre-rank #20 into the Top 3 on a spotless 20/20 (100%) recent ≥ 4.0 share, offering 64% off its ¥36,300 dinner (¥13,200 all-in)."
+        note: "2026年1月開業・檜7席カウンター。事前順位19位から直近20/20（100%）の観測結果で+16位急浮上しTOP 3入り。食べログ総合点（3.1〜3.5台）との差が大きく、夜36,300円に対し昼13,200円（サなし・64% OFF）という構成も光る。",
+        noteEn: "Opened Jan 2026; 7-seat hinoki counter. Jumps +16 spots from pre-rank #19 into the Top 3 on a spotless 20/20 (100%) recent ≥ 4.0 share, offering 64% off its ¥36,300 dinner (¥13,200 all-in)."
       },
       {
         id: "keita", visit: "visited",
@@ -1092,20 +1092,6 @@
         book: "TableCheck / 一休 / 食べログ", bookEn: "TableCheck / Ikkyu / Tabelog",
         note: "2024年4月開業・8,800円（サなし）で公式18品という破格の熟成江戸前。Googleマップ4.8（約120件）と非常に高い支持を集める一方、食べログ直近20件の4.0+比率は6/20（30%）と2媒体間の評価軸の違いが表れた好例。",
         noteEn: "Opened Apr 2024; 18-course aged Edomae lunch for ¥8,800 all-in. Boasts 4.8 (~120 reviews) on Google Maps alongside a 6/20 (30%) unweighted Tabelog recent share—a clear cross-platform contrast."
-      },
-      {
-        id: "udatsu",
-        name: "宇田津 鮨", nameEn: "Udatsu Sushi", short: "宇田津", shortEn: "Udatsu",
-        area: "中目黒", areaEn: "Nakameguro",
-        A: 29, B: 16, C: 23, D: 14, k: 6, n: 20,
-        lunch: 14520, night: 36300, items: "17品", itemsEn: "17 courses", is14: false,
-        weekday: true, weekend: true,
-        tabelog: "食べログ 3.68(400+)", tabelogEn: "Tabelog 3.68 (400+)",
-        other: "Googleマップ 約4.4 / 1つ星", otherEn: "Google Maps ~4.4 / 1-Star",
-        days: "月〜日（不定休）", daysEn: "Daily (Irregular holidays)",
-        book: "OMAKASE / 一休 / ポケコン", bookEn: "OMAKASE / Ikkyu / Pocket Concierge",
-        note: "2023〜2026連続ミシュラン1つ星・食べログ3.68（約400件）。夜36,300円に対し昼14,520円（60% OFF・ハーブ巻き含む17品）と魅力的だが、直近無加重4.0+比率は6/20（30%）。星付きならではの期待値や独自スタイルへの好みの幅が表れたデータ。",
-        noteEn: "Consecutive Michelin 1-Star (2023–2026; Tabelog 3.68) at ¥14,520 lunch (60% off ¥36,300 dinner). Unweighted recent ≥ 4.0 share is 6/20 (30%), reflecting elevated star expectations and distinctive art-gallery style."
       }
     ];
 
@@ -1313,7 +1299,7 @@
         takaharu: [10, 13], mamoru: [-10, -6], nogi: [-10, -8], iwao: [-10, 14],
         ishiyama: [10, 3], kanesho: [10, -8], molinari: [-10, 14], takenami: [10, 12],
         kihei: [-10, -6], owana: [10, -8], tomidokoro: [10, 14], tsukushi: [10, 4],
-        shishi: [-10, 4], sugisawa: [10, -6], hisaichi: [-10, 13], hiroumi: [-10, -6], udatsu: [10, 4]
+        shishi: [-10, 4], sugisawa: [10, -6], hisaichi: [-10, 13], hiroumi: [-10, -6]
       };
 
       allItems.forEach(s => {

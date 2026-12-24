@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>都内鮨ランチ AI×経験ベイズ探索ダッシュボード｜@hiro__log</title>
   <meta name="description" content="グルメ好きのGAFA勤務データ分析担当が、都内220店舗超から厳選した現役ランチ21店（0.8〜1.5万円・14品前後以上）を直近レビュー385件×経験ベイズ縮小推定で可視化したインタラクティブ・ダッシュボード。" />
-  <meta property="og:title" content="都内鮨ランチ AI×経験ベイズ探索ダッシュボード｜@hiro__log" />
-  <meta property="og:description" content="都内220+店舗スクリーニング → 現役21店・直近レビュー385件をBeta-Binomial経験ベイズ縮小推定で分析。重みスライダーで感度分析も自在に試せます。" />
+  <meta property="og:title" content="Tokyo Counter Sushi Lunch · Empirical Bayes Dashboard | @hiro__log" />
+  <meta property="og:description" content="220+ Tokyo sushi spots screened → 21 verified active lunch counters (¥8k–¥15k) analyzed via Beta-Binomial Empirical Bayes shrinkage across 385 recent reviews." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
   <link href="https://fonts.bunny.net/css?family=cinzel:600,700|shippori-mincho-b1:600,700,800|zen-kaku-gothic-new:400,500,700&display=swap" rel="stylesheet" />
@@ -54,7 +54,7 @@
       line-height: 1.62;
       -webkit-font-smoothing: antialiased;
     }
-    .serif { font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', 'Yu Mincho', serif; }
+    .serif { font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif; }
     .en { font-family: 'Cinzel', Georgia, serif; letter-spacing: 0.08em; }
     .mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
     a { color: var(--gold); text-decoration: none; }
@@ -91,6 +91,12 @@
       color: var(--gold);
       letter-spacing: 0.06em;
     }
+    .top-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .pill {
       display: inline-flex;
       align-items: center;
@@ -116,7 +122,22 @@
       border-radius: 999px;
       font-size: 12px;
       font-family: inherit;
+      transition: border-color 0.15s ease;
     }
+    .theme-btn:hover { border-color: var(--gold-border); }
+    .lang-btn {
+      cursor: pointer;
+      border: 1px solid var(--gold-border);
+      background: var(--gold-dim);
+      color: var(--gold);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .lang-btn:hover { background: var(--gold); color: #15100C; }
     .hero h1 {
       margin: 0 0 8px;
       font-size: clamp(21px, 3.3vw, 33px);
@@ -127,7 +148,7 @@
       margin: 0;
       font-size: 13.5px;
       color: var(--muted);
-      max-width: 860px;
+      max-width: 880px;
     }
     .hero-meta {
       margin-top: 14px;
@@ -140,6 +161,21 @@
       color: var(--muted);
     }
     .hero-meta strong { color: var(--fg); }
+
+    /* Author note */
+    .author-note {
+      margin-bottom: 18px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--gold-border);
+      background: linear-gradient(90deg, var(--vermilion-soft), var(--gold-dim) 45%, transparent), var(--bg-elev);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
 
     /* KPI grid */
     .kpi-grid {
@@ -158,7 +194,7 @@
       box-shadow: var(--shadow);
     }
     .kpi-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
-    .kpi-val { font-size: 21px; font-weight: 700; line-height: 1.25; }
+    .kpi-val { font-size: 20px; font-weight: 700; line-height: 1.25; }
     .kpi-val.gold { color: var(--gold); }
     .kpi-val.ok { color: var(--ok); }
     .kpi-note { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
@@ -392,19 +428,6 @@
       font-size: 10px;
       font-weight: 700;
     }
-    .author-note {
-      margin-bottom: 18px;
-      padding: 14px 18px;
-      border-radius: 14px;
-      border: 1px solid var(--gold-border);
-      background: linear-gradient(90deg, var(--vermilion-soft), var(--gold-dim) 45%, transparent), var(--bg-elev);
-      font-size: 13px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 16px;
-    }
     .bar-wrap { display: flex; align-items: center; gap: 7px; }
     .bar-bg { width: 64px; height: 7px; border-radius: 999px; background: var(--bg-soft); overflow: hidden; }
     .bar-fg { height: 100%; border-radius: 999px; }
@@ -467,54 +490,44 @@
       <div class="hero-top">
         <div class="eyebrow">
           <span class="en">TOKYO SUSHI LUNCH · EMPIRICAL BAYES EXPLORATION</span>
-          <span class="pill">GAFA勤務・データ分析担当の休日企画</span>
-          <span class="pill pill-muted">0.8〜1.5万円 × 14品前後以上</span>
-          <span class="pill pill-muted">2026年12月 現役ランチ監査済</span>
+          <span class="pill" id="pill-role"></span>
+          <span class="pill pill-muted" id="pill-budget"></span>
+          <span class="pill pill-muted" id="pill-audit"></span>
         </div>
-        <button id="theme-toggle" class="theme-btn" type="button">☀ ライト表示に切替</button>
+        <div class="top-actions">
+          <button id="lang-toggle" class="lang-btn" type="button">🌐 English</button>
+          <button id="theme-toggle" class="theme-btn" type="button"></button>
+        </div>
       </div>
-      <h1 class="serif">グルメ好きのデータ分析担当が本気で選んだ<br />都内カウンター鮨ランチ 探索ダッシュボード</h1>
-      <p class="hero-sub">
-        都内 220 店舗超を 5 エリア並列でスクリーニングし、2026 年現在ランチ現役の独立系・名店 21 店舗を抽出。
-        食べログ直近最大 20 件の採点付きレビュー計 385 件（無加重ベースの 4.0 以上比率）に、
-        小サンプルの標本分散を抑える <strong>Beta-Binomial 経験ベイズ縮小推定（事前平均 p₀ = 70.4%、擬似観測数 m = 5）</strong> を適用した個人探索プロジェクトです。
-      </p>
-      <div class="hero-meta">
-        <span>分析対象：<strong>現役ランチ 21 店舗</strong>（参考・対象外 2 店）</span>
-        <span>観測レビュー総数：<strong>385 件</strong>（うち 4.0 以上 271 件）</span>
-        <span>企画・制作：<strong><a href="https://www.instagram.com/hiro__log/" target="_blank" rel="noopener">@hiro__log</a></strong></span>
-      </div>
+      <h1 class="serif" id="hero-title"></h1>
+      <p class="hero-sub" id="hero-sub"></p>
+      <div class="hero-meta" id="hero-meta"></div>
     </header>
 
     <!-- Personal Foodie Note -->
-    <section class="author-note">
-      <div>
-        <strong class="serif" style="color:var(--gold);margin-right:8px;">🍣 実際の鮨好きとしての実食メモ（@hiro__log）</strong>
-        <span>神 8 のうち <strong>銀座 鼓空・鮨 桂太・鮨 和紀・鮨 野儀</strong> は訪問済み。データ順位とは別に、実食ベースの個人的なイチオシは <strong>鮨 野儀</strong> です。そして今回の分析結果を受けて、近日 <strong>銀座 鮨 守</strong> にも訪問予定（実食レポは Instagram にて公開予定）！</span>
-      </div>
-    </section>
+    <section class="author-note" id="author-note"></section>
 
     <!-- KPI Cards -->
     <section class="kpi-grid">
       <div class="card">
-        <div class="kpi-label">全体プール平均（経験事前平均 p₀）</div>
-        <div class="kpi-val mono">70.4% <span style="font-size:12px;font-weight:500;color:var(--muted);">(271/385件)</span></div>
-        <div class="kpi-note">母数が少ない店ほど p₀ 方向へ縮小推定（m = 5）</div>
+        <div class="kpi-label" id="kpi1-label"></div>
+        <div class="kpi-val mono" id="kpi1-val"></div>
+        <div class="kpi-note" id="kpi1-note"></div>
       </div>
       <div class="card">
-        <div class="kpi-label">直近 20/20（100%）記録店</div>
-        <div class="kpi-val ok serif">銀座 鼓空・鮨 桂太</div>
-        <div class="kpi-note">無加重 4.0+ 比率は 30%〜100% まで広く分布</div>
+        <div class="kpi-label" id="kpi2-label"></div>
+        <div class="kpi-val ok serif" id="kpi2-val"></div>
+        <div class="kpi-note" id="kpi2-note"></div>
       </div>
       <div class="card">
-        <div class="kpi-label">上位 8 強「神 8」とのスコア帯ギャップ</div>
+        <div class="kpi-label" id="kpi3-label"></div>
         <div class="kpi-val gold mono" id="kpi-cliff">+4.60 pt</div>
-        <div class="kpi-note">8 位と 9 位の間に現れた明確なスコア差</div>
+        <div class="kpi-note" id="kpi3-note"></div>
       </div>
       <div class="card">
-        <div class="kpi-label">夜コース対比の最大割引率</div>
-        <div class="kpi-val gold serif">鮨 和紀（8,800円）</div>
-        <div class="kpi-note">夜 35,000 円に対し 75% OFF・直近 18/20（90%）</div>
+        <div class="kpi-label" id="kpi4-label"></div>
+        <div class="kpi-val gold serif" id="kpi4-val"></div>
+        <div class="kpi-note" id="kpi4-note"></div>
       </div>
     </section>
 
@@ -523,33 +536,28 @@
       <div class="controls-top">
         <div class="slider-box">
           <div class="slider-head">
-            <label for="weight-slider"><strong>感度分析：</strong>直近 4.0+ 事後平均（経験ベイズ）の配点ウェイト</label>
-            <span id="weight-label" class="mono" style="color:var(--gold);font-weight:700;">直近4.0+ 40% ／ 基礎スコア 60%</span>
+            <label for="weight-slider" id="slider-title"></label>
+            <span id="weight-label" class="mono" style="color:var(--gold);font-weight:700;"></span>
           </div>
           <input id="weight-slider" type="range" min="0" max="60" step="5" value="40" />
-          <div class="slider-ticks">
-            <span>0%（公開基礎スコアのみ）</span>
-            <span>30%（バランス）</span>
-            <span>40%（標準設定）</span>
-            <span>60%（直近比率重視）</span>
-          </div>
+          <div class="slider-ticks" id="slider-ticks"></div>
         </div>
         <div class="btn-row">
-          <button class="btn active" data-preset="standard" type="button">標準 60/40</button>
-          <button class="btn" data-preset="balanced" type="button">バランス 70/30</button>
-          <button class="btn" data-preset="booking" type="button">予約しやすさ重視</button>
-          <button class="btn" data-preset="value" type="button">コスパ重視</button>
+          <button class="btn active" data-preset="standard" type="button"></button>
+          <button class="btn" data-preset="balanced" type="button"></button>
+          <button class="btn" data-preset="booking" type="button"></button>
+          <button class="btn" data-preset="value" type="button"></button>
         </div>
       </div>
       <div class="filter-row">
-        <span style="color:var(--muted);font-weight:600;">条件フィルタ：</span>
-        <button class="chip active" data-filter="all" type="button">全 21 店舗</button>
-        <button class="chip" data-filter="s-tier" type="button">上位 8 強（神 8）</button>
-        <button class="chip" data-filter="weekday" type="button">平日ランチ可</button>
-        <button class="chip" data-filter="weekend" type="button">土日祝ランチ可</button>
-        <button class="chip" data-filter="under10k" type="button">1 万円以下</button>
-        <button class="chip" data-filter="reliable" type="button">観測数 n ≥ 14</button>
-        <button class="chip" data-filter="item14" type="button">14 品枠を含む</button>
+        <span id="filter-label" style="color:var(--muted);font-weight:600;"></span>
+        <button class="chip active" data-filter="all" type="button"></button>
+        <button class="chip" data-filter="s-tier" type="button"></button>
+        <button class="chip" data-filter="weekday" type="button"></button>
+        <button class="chip" data-filter="weekend" type="button"></button>
+        <button class="chip" data-filter="under10k" type="button"></button>
+        <button class="chip" data-filter="reliable" type="button"></button>
+        <button class="chip" data-filter="item14" type="button"></button>
       </div>
     </section>
 
@@ -558,17 +566,13 @@
       <div class="card">
         <div class="section-head">
           <div>
-            <h2 class="serif">ポジションマップ：経験ベイズ 4.0+ 事後平均 × 昼コスパ＆予約現実性</h2>
-            <p>右上ほど「直近の無加重 4.0+ 比率が高く、かつ昼コスパ・予約現実性も高い」傾向（各点クリックで詳細表示）</p>
+            <h2 class="serif" id="scatter-title"></h2>
+            <p id="scatter-sub"></p>
           </div>
-          <div class="legend">
-            <span><span class="dot" style="background:var(--gold);"></span>神 8（上位 8 店）</span>
-            <span><span class="dot" style="background:var(--mid);"></span>9 位以下（n ≥ 14）</span>
-            <span><span class="dot" style="background:var(--small);"></span>小サンプル（n &lt; 10）</span>
-          </div>
+          <div class="legend" id="scatter-legend"></div>
         </div>
         <div class="svg-wrap">
-          <svg id="scatter" viewBox="0 0 660 390" role="img" aria-label="都内鮨ランチ 21店舗ポジションマップ"></svg>
+          <svg id="scatter" viewBox="0 0 660 390" role="img" aria-label="Tokyo Sushi Lunch 21-Shop Position Map"></svg>
         </div>
       </div>
 
@@ -578,23 +582,12 @@
     <!-- Ranking Table -->
     <section class="card table-card">
       <div class="table-head">
-        <h2 class="serif">探索スコア一覧（行タップで上の詳細カードへ反映）</h2>
-        <span id="row-count" class="mono" style="font-size:12px;color:var(--muted);">21 店舗表示中</span>
+        <h2 class="serif" id="table-title"></h2>
+        <span id="row-count" class="mono" style="font-size:12px;color:var(--muted);"></span>
       </div>
       <div class="table-scroll">
         <table>
-          <thead>
-            <tr>
-              <th>順位</th>
-              <th>事前順位比</th>
-              <th>店名・エリア</th>
-              <th style="text-align:right;">総合スコア</th>
-              <th>直近 4.0+ 実測（縮小推定後）</th>
-              <th>ランチ総額 / 品数（夜比）</th>
-              <th>公開評価目安</th>
-              <th>ランチ曜日・主な予約窓口</th>
-            </tr>
-          </thead>
+          <thead id="table-thead"></thead>
           <tbody id="ranking-tbody"></tbody>
         </table>
       </div>
@@ -602,250 +595,520 @@
 
     <!-- Methodology & Transparency Notes -->
     <section class="method-grid">
-      <div class="card">
-        <h3 class="serif" style="margin:0 0 6px;font-size:15px;">数理モデルと設計上の前提（データ分析メモ）</h3>
-        <p style="margin:0;font-size:12.5px;color:var(--muted);">
-          食べログの総合点数は過去の蓄積やレビュアーごとの独自重み付けが反映されるため、本企画では別角度の補助指標として<strong>「直近最大 20 件の採点付きレビューにおける無加重 4.0 以上比率（k / n）」</strong>を実測しました。
-          レビュー母数が少ない店舗（n = 3 や 8）の極端な標本分散を抑えるため、Beta-Binomial 型の経験ベイズ縮小推定（事後平均）を用いています。
-        </p>
-        <div class="formula mono">
-          p̂ᵢ = (kᵢ + m · p₀) / (nᵢ + m)<br />
-          p₀ = 271 / 385 ≈ 0.7039, &nbsp; m = 5<br />
-          Scoreᵢ = (1 − w) · Baseᵢ + w · (100 · p̂ᵢ) &nbsp; [標準 w = 0.40]
-        </div>
-        <p style="margin:0;font-size:12px;color:var(--muted);">
-          ※ Baseᵢ（100点満点）は「出自・実績 30 / 評価差・発掘度 25 / 昼コスパ 25 / 予約現実性 20」の独自配点です。本スコアは個人の趣味による探索的分析であり、統計的仮説検定に基づく優劣の断定や各グルメ媒体の公式指標ではありません。上部のスライダーで重み w を動かすと、モデル前提に対するランキングの感度（頑健性）も確認できます。
-        </p>
-      </div>
-
-      <div class="card">
-        <h3 class="serif" style="margin:0 0 6px;font-size:15px;">データ解釈・監査に関する補足</h3>
-        <p style="margin:0 0 8px;font-size:12.5px;color:var(--muted);">
-          本ページの 21 店舗はいずれも高い実力を持つ名店・注目店であり、食べログ直近 20 件の 4.0+ 比率が控えめに出ている店舗でも、ミシュラン評価や一休・マップ評価で極めて高い支持を得ているケースが多く見られます。媒体ごとの評価者層・期待値の違いとしてお楽しみください。
-        </p>
-        <p style="margin:0 0 8px;font-size:12.5px;color:var(--muted);">
-          <strong>小サンプル店舗の扱い：</strong>鮨 たけなみ（2/3・2026年7月屋号変更）、鮨処 しし（4/8・2026年春より二番手新体制）は採点母数が少ない段階のため、縮小推定による参考値として掲載しています。
-        </p>
-        <p style="margin:0;font-size:12.5px;color:var(--muted);">
-          <strong>今回の集計対象外（参考記録）：</strong>芳尾（築地・確認時点で食べログ掲載保留のため参考枠／電話予約前提）、銀座 鮨 貴珀（17〜18品ランチが 28,000〜30,800 円・1.5 万円以下枠は 9〜10 品のため条件外）。価格・営業曜日は変動し得るため、訪問時は必ず各予約サイト等で最新情報をご確認ください。
-        </p>
-      </div>
+      <div class="card" id="method-left"></div>
+      <div class="card" id="method-right"></div>
     </section>
 
     <!-- Request / Comment CTA -->
-    <section class="cta-banner">
-      <div>
-        <div class="serif" style="font-size:16px;font-weight:700;margin-bottom:3px;">次に AI × データ分析で調べてほしいジャンルはありますか？</div>
-        <div style="font-size:12.5px;color:var(--muted);">
-          焼鳥・焼肉・イタリアン・中華・天ぷらなど、リクエストがあれば Instagram（@hiro__log）のコメント欄でぜひ教えてください。
-        </div>
-      </div>
-      <a class="cta-btn" href="https://www.instagram.com/hiro__log/" target="_blank" rel="noopener">@hiro__log をフォローしてリクエスト →</a>
-    </section>
+    <section class="cta-banner" id="cta-banner"></section>
 
-    <footer>
-      Created for fun by <strong><a href="https://www.instagram.com/hiro__log/" target="_blank" rel="noopener">@hiro__log</a></strong> ·
-      2026年12月時点の公開情報および観測データに基づく個人探索プロジェクト
-    </footer>
+    <footer id="footer-box"></footer>
   </div>
 
   <script>
     const P0 = 271 / 385; // 0.703896...
     const M = 5;
 
+    const I18N = {
+      ja: {
+        pageTitle: "都内鮨ランチ AI×経験ベイズ探索ダッシュボード｜@hiro__log",
+        langBtn: "🌐 English",
+        themeToLight: "☀ ライト表示に切替",
+        themeToDark: "☾ ダーク表示に切替",
+        pillRole: "GAFA勤務・データ分析担当の休日企画",
+        pillBudget: "0.8〜1.5万円 × 14品前後以上",
+        pillAudit: "2026年12月 現役ランチ監査済",
+        heroTitle: "グルメ好きのデータ分析担当が本気で選んだ<br />都内カウンター鮨ランチ 探索ダッシュボード",
+        heroSub: "都内 220 店舗超を 5 エリア並列でスクリーニングし、2026 年現在ランチ現役の独立系・名店 21 店舗を抽出。食べログ単体に偏らないよう、<strong>Google マップ・一休.com・食べログ総合を横断した多媒体基礎スコア（60%）</strong>と、食べログ直近最大 20 件の採点付きレビュー計 385 件に対する <strong>Beta-Binomial 経験ベイズ縮小推定（40%｜p₀ = 70.4%, m = 5）</strong> を統合した個人探索プロジェクトです。",
+        heroMeta: `<span>分析対象：<strong>現役ランチ 21 店舗</strong>（参考・対象外 2 店）</span><span>観測レビュー総数：<strong>385 件</strong>（うち 4.0 以上 271 件）</span><span>企画・制作：<strong><a href="https://www.instagram.com/hiro__log/" target="_blank" rel="noopener">@hiro__log</a></strong></span>`,
+        authorNote: `<div><strong class="serif" style="color:var(--gold);margin-right:8px;">🍣 実際の鮨好きとしての実食メモ（@hiro__log）</strong><span>神 8 のうち <strong>銀座 鼓空・鮨 桂太・鮨 和紀・鮨 野儀</strong> は訪問済み。データ順位とは別に、実食ベースの個人的なイチオシは <strong>鮨 野儀</strong> です。そして今回の分析結果を受けて、近日 <strong>銀座 鮨 守</strong> にも訪問予定（実食レポは Instagram にて公開予定）！</span></div>`,
+        kpi1Label: "全体プール平均（経験事前平均 p₀）",
+        kpi1Val: `70.4% <span style="font-size:12px;font-weight:500;color:var(--muted);">(271/385件)</span>`,
+        kpi1Note: "母数が少ない店ほど p₀ 方向へ縮小推定（m = 5）",
+        kpi2Label: "直近 20/20（100%）記録店",
+        kpi2Val: "銀座 鼓空・鮨 桂太",
+        kpi2Note: "無加重 4.0+ 比率は 30%〜100% まで広く分布",
+        kpi3Label: "上位 8 強「神 8」とのスコア帯ギャップ",
+        kpi3Note: "8 位と 9 位の間に現れた明確なスコア差",
+        kpi4Label: "夜コース対比の最大割引率",
+        kpi4Val: "鮨 和紀（8,800円）",
+        kpi4Note: "夜 35,000 円に対し 75% OFF・直近 18/20（90%）",
+        sliderTitle: "<strong>感度分析：</strong>直近 4.0+ 事後平均（経験ベイズ）の配点ウェイト",
+        sliderTicks: ["0%（基礎スコアのみ）", "30%（バランス）", "40%（標準設定）", "60%（直近比率重視）"],
+        weightLabel: (w, modeTag) => `直近4.0+ ${w}% ／ 基礎スコア ${100 - w}% ${modeTag}`,
+        modeBooking: "［予約重視］",
+        modeValue: "［コスパ重視］",
+        presets: { standard: "標準 60/40", balanced: "バランス 70/30", booking: "予約しやすさ重視", value: "コスパ重視" },
+        filterLabel: "条件フィルタ：",
+        filters: { all: "全 21 店舗", "s-tier": "上位 8 強（神 8）", weekday: "平日ランチ可", weekend: "土日祝ランチ可", under10k: "1 万円以下", reliable: "観測数 n ≥ 14", item14: "14 品枠を含む" },
+        scatterTitle: "ポジションマップ：経験ベイズ 4.0+ 事後平均 × 昼コスパ＆予約現実性",
+        scatterSub: "右上ほど「直近の無加重 4.0+ 比率が高く、かつ昼コスパ・予約現実性も高い」傾向（各点クリックで詳細表示）",
+        scatterLegend: `<span><span class="dot" style="background:var(--gold);"></span>神 8（上位 8 店）</span><span><span class="dot" style="background:var(--mid);"></span>9 位以下（n ≥ 14）</span><span><span class="dot" style="background:var(--small);"></span>小サンプル（n &lt; 10）</span>`,
+        scatterZone: "上位8強（神8）集中ゾーン",
+        scatterP0: "プール平均 p₀ = 70.4%",
+        scatterAxisX: "昼コスパ＋予約現実性スコア（C + D）→",
+        scatterAxisY: "経験ベイズ 4.0+ 事後平均 →",
+        tableTitle: "探索スコア一覧（行タップで上の詳細カードへ反映）",
+        rowCount: n => `${n} 店舗表示中`,
+        thead: `<tr><th>順位</th><th>事前順位比</th><th>店名・エリア</th><th style="text-align:right;">総合スコア</th><th>直近 4.0+ 実測（縮小推定後）</th><th>ランチ総額 / 品数（夜比）</th><th>公開評価目安</th><th>ランチ曜日・主な予約窓口</th></tr>`,
+        sTierBadge: "神8",
+        tag14: "14品枠",
+        tagPick: "訪問済・イチオシ",
+        tagVisited: "訪問済",
+        tagNext: "近日訪問予定",
+        detailPick: "★ 訪問済・個人イチオシ",
+        detailVisited: "✓ 訪問済",
+        detailNext: "→ 今回の結果を受けて近日訪問予定",
+        detailSmall: n => `参考値：観測母数 n = ${n}（縮小推定適用）`,
+        deltaUp: (d, o) => `↑ +${d}位（事前${o}位）`,
+        deltaDown: (o, f) => `事前${o}位 → ${f}位`,
+        deltaFlat: o => `事前${o}位から変動なし`,
+        prePrefix: o => `(事前${o})`,
+        detailScore: "探索総合スコア",
+        detailRaw: "直近 4.0+ 実測",
+        detailBayes: "経験ベイズ事後平均（p̂）",
+        detailLunch: "ランチ総額 / 品数",
+        detailNight: "夜コース対比",
+        detailRatings: "公開評価目安",
+        detailBase: "基礎スコア (A/B/C/D)",
+        baseTotal: t => `（計${t}）`,
+        fmtPrice: v => `${v.toLocaleString()}円`,
+        discText: (disc, night) => disc > 0 ? `夜 ${night.toLocaleString()}円〜（${disc}% OFF）` : `昼夜同額（${night.toLocaleString()}円）`,
+        discShort: disc => disc > 0 ? `夜比 ${disc}% OFF` : `昼夜同額`,
+        methodLeft: `
+          <h3 class="serif" style="margin:0 0 6px;font-size:15px;">数理モデルと設計上の前提（データ分析メモ）</h3>
+          <p style="margin:0;font-size:12.5px;color:var(--muted);">
+            食べログ単体への偏りを避けるため、<strong>Google マップ評価・一休.com 評価・食べログ総合点・ミシュラン／修業歴・昼コスパ・予約現実性</strong>を統合した基礎スコア（Baseᵢ：60%）を土台にしています。さらに別角度の直近指標として、食べログ直近最大 20 件の無加重 4.0 以上比率（k / n）を実測し、小サンプル店舗（n = 3 や 8）の標本分散を抑える Beta-Binomial 型の経験ベイズ縮小推定（40%）を組み合わせました。
+          </p>
+          <div class="formula mono">
+            p̂ᵢ = (kᵢ + m · p₀) / (nᵢ + m)<br />
+            p₀ = 271 / 385 ≈ 0.7039, &nbsp; m = 5<br />
+            Scoreᵢ = (1 − w) · Baseᵢ + w · (100 · p̂ᵢ) &nbsp; [標準 w = 0.40]
+          </div>
+          <p style="margin:0;font-size:12px;color:var(--muted);">
+            ※ Baseᵢ（100点満点）は「出自・実績 30 / Google マップ・一休等との多媒体評価ギャップ 25 / 昼コスパ 25 / 予約現実性 20」の独自配点です。本スコアは個人の趣味による探索的分析であり、統計的仮説検定に基づく優劣の断定や各グルメ媒体の公式指標ではありません。上部のスライダーで重み w を動かすと、モデル前提に対するランキングの感度（頑健性）も確認できます。
+          </p>
+        `,
+        methodRight: `
+          <h3 class="serif" style="margin:0 0 6px;font-size:15px;">データ解釈・監査に関する補足</h3>
+          <p style="margin:0 0 8px;font-size:12.5px;color:var(--muted);">
+            本ページの 21 店舗はいずれも高い実力を持つ名店・注目店であり、食べログ直近 20 件の 4.0+ 比率が控えめに出ている店舗でも、ミシュラン評価や Google マップ・一休.com で極めて高い支持を得ているケースが多く見られます。媒体ごとの評価者層・期待値の違いとしてお楽しみください。
+          </p>
+          <p style="margin:0 0 8px;font-size:12.5px;color:var(--muted);">
+            <strong>小サンプル店舗の扱い：</strong>鮨 たけなみ（2/3・2026年7月屋号変更）、鮨処 しし（4/8・2026年春より二番手新体制）は採点母数が少ない段階のため、縮小推定による参考値として掲載しています。
+          </p>
+          <p style="margin:0;font-size:12.5px;color:var(--muted);">
+            <strong>今回の集計対象外（参考記録）：</strong>芳尾（築地・確認時点で食べログ掲載保留のため参考枠／電話予約前提）、銀座 鮨 貴珀（17〜18品ランチが 28,000〜30,800 円・1.5 万円以下枠は 9〜10 品のため条件外）。価格・営業曜日は変動し得るため、訪問時は必ず各予約サイト等で最新情報をご確認ください。
+          </p>
+        `,
+        ctaHtml: `
+          <div>
+            <div class="serif" style="font-size:16px;font-weight:700;margin-bottom:3px;">次に AI × データ分析で調べてほしいジャンルはありますか？</div>
+            <div style="font-size:12.5px;color:var(--muted);">焼鳥・焼肉・イタリアン・中華・天ぷらなど、リクエストがあれば Instagram（@hiro__log）のコメント欄でぜひ教えてください。</div>
+          </div>
+          <a class="cta-btn" href="https://www.instagram.com/hiro__log/" target="_blank" rel="noopener">@hiro__log をフォローしてリクエスト →</a>
+        `,
+        footerHtml: `Created for fun by <strong><a href="https://www.instagram.com/hiro__log/" target="_blank" rel="noopener">@hiro__log</a></strong> · 2026年12月時点の公開情報および観測データに基づく個人探索プロジェクト`
+      },
+      en: {
+        pageTitle: "Tokyo Counter Sushi Lunch · Empirical Bayes Dashboard | @hiro__log",
+        langBtn: "🌐 日本語",
+        themeToLight: "☀ Light Mode",
+        themeToDark: "☾ Dark Mode",
+        pillRole: "Big-Tech Data Analyst Weekend Project",
+        pillBudget: "¥8k–¥15k · ~14+ Courses",
+        pillAudit: "Active Lunch Audited · Dec 2026",
+        heroTitle: "Tokyo Counter Sushi Lunch<br />Empirical Bayes Exploration Dashboard",
+        heroSub: "Screened 220+ Tokyo counter sushi spots across 5 districts and audited 21 active independent/notable lunch counters (¥8,000–¥15,000, ~14+ courses). To avoid relying on Tabelog alone, this model blends a <strong>multi-platform baseline integrating Google Maps, Ikkyu.com, and Tabelog (60%)</strong> with <strong>Beta-Binomial Empirical Bayes shrinkage on 385 most-recent rated reviews (40% | p₀ = 70.4%, m = 5)</strong>.",
+        heroMeta: `<span>Cohort: <strong>21 Active Lunch Spots</strong> (2 ref/excluded)</span><span>Observed Reviews: <strong>385</strong> (271 rated ≥ 4.0)</span><span>Created by: <strong><a href="https://www.instagram.com/hiro__log/" target="_blank" rel="noopener">@hiro__log</a></strong></span>`,
+        authorNote: `<div><strong class="serif" style="color:var(--gold);margin-right:8px;">🍣 Real Diner Notes (@hiro__log)</strong><span>I've already dined at 4 of the Top 8 (<strong>Ginza Kokuu, Sushi Keita, Sushi Kazuki, Sushi Nogi</strong>). Separate from the model scores, my personal favorite is <strong>Sushi Nogi</strong>. Inspired by these results, I'm visiting <strong>Ginza Sushi Mamoru</strong> next (review coming soon on Instagram)!</span></div>`,
+        kpi1Label: "Pooled Empirical Prior (p₀)",
+        kpi1Val: `70.4% <span style="font-size:12px;font-weight:500;color:var(--muted);">(271/385)</span>`,
+        kpi1Note: "Shrinks low-n shops smoothly toward p₀ (m = 5)",
+        kpi2Label: "Perfect 20/20 (100%) Recent Share",
+        kpi2Val: "Ginza Kokuu · Sushi Keita",
+        kpi2Note: "Unweighted ≥ 4.0 share spans 30% to 100%",
+        kpi3Label: "Top-8 (S-Tier) Score Gap",
+        kpi3Note: "Clear score cliff between #8 and #9",
+        kpi4Label: "Deepest Lunch Discount vs. Dinner",
+        kpi4Val: "Sushi Kazuki (¥8,800)",
+        kpi4Note: "75% off ¥35,000 dinner · 18/20 (90%) recent",
+        sliderTitle: "<strong>Sensitivity Analysis:</strong> Weight on Empirical Bayes 4.0+ Posterior",
+        sliderTicks: ["0% (Baseline Only)", "30% (Balanced)", "40% (Default)", "60% (Momentum Heavy)"],
+        weightLabel: (w, modeTag) => `Recent 4.0+ ${w}% / Baseline ${100 - w}% ${modeTag}`,
+        modeBooking: "[Booking Focus]",
+        modeValue: "[Value Focus]",
+        presets: { standard: "Default 60/40", balanced: "Balanced 70/30", booking: "Booking Ease", value: "Lunch Value" },
+        filterLabel: "Filter:",
+        filters: { all: "All 21 Spots", "s-tier": "Top 8 (S-Tier)", weekday: "Weekday Lunch", weekend: "Weekend Lunch", under10k: "Under ¥10,000", reliable: "Sample n ≥ 14", item14: "14-Course Tier" },
+        scatterTitle: "Position Map: Empirical Bayes 4.0+ Posterior vs. Lunch Value & Booking Ease",
+        scatterSub: "Upper-right = stronger recent ≥ 4.0 share + better lunch value & booking access (click any dot for details)",
+        scatterLegend: `<span><span class="dot" style="background:var(--gold);"></span>Top 8 (S-Tier)</span><span><span class="dot" style="background:var(--mid);"></span>Rank #9+ (n ≥ 14)</span><span><span class="dot" style="background:var(--small);"></span>Small Sample (n &lt; 10)</span>`,
+        scatterZone: "Top-8 (S-Tier) Cluster Zone",
+        scatterP0: "Pooled Prior p₀ = 70.4%",
+        scatterAxisX: "Lunch Value + Booking Ease Score (C + D) →",
+        scatterAxisY: "Empirical Bayes 4.0+ Posterior →",
+        tableTitle: "Exploratory Ranking Table (click any row to inspect)",
+        rowCount: n => `Showing ${n} spots`,
+        thead: `<tr><th>Rank</th><th>vs. Pre-Rank</th><th>Restaurant &amp; Area</th><th style="text-align:right;">Score</th><th>Recent ≥ 4.0 (Shrunk)</th><th>Lunch Price / Courses (vs. Dinner)</th><th>Public Ratings</th><th>Lunch Days &amp; Booking</th></tr>`,
+        sTierBadge: "TOP8",
+        tag14: "14-course",
+        tagPick: "Visited · Top Pick",
+        tagVisited: "Visited",
+        tagNext: "Visiting Next",
+        detailPick: "★ Visited · Personal Favorite",
+        detailVisited: "✓ Visited",
+        detailNext: "→ Visiting Next Based on Data",
+        detailSmall: n => `Reference: small sample n = ${n} (shrunk)`,
+        deltaUp: (d, o) => `↑ +${d} (Pre #${o})`,
+        deltaDown: (o, f) => `Pre #${o} → #${f}`,
+        deltaFlat: o => `Unchanged (Pre #${o})`,
+        prePrefix: o => `(Pre #${o})`,
+        detailScore: "Composite Score",
+        detailRaw: "Recent ≥ 4.0 Observed",
+        detailBayes: "Empirical Bayes Posterior (p̂)",
+        detailLunch: "Lunch Total / Courses",
+        detailNight: "vs. Dinner Course",
+        detailRatings: "Public Ratings",
+        detailBase: "Baseline (A/B/C/D)",
+        baseTotal: t => `(Total ${t})`,
+        fmtPrice: v => `¥${v.toLocaleString()}`,
+        discText: (disc, night) => disc > 0 ? `${disc}% off ¥${night.toLocaleString()}+ dinner` : `Same price lunch & dinner (¥${night.toLocaleString()})`,
+        discShort: disc => disc > 0 ? `${disc}% off dinner` : `Same as dinner`,
+        methodLeft: `
+          <h3 class="serif" style="margin:0 0 6px;font-size:15px;">Model Specification &amp; Assumptions</h3>
+          <p style="margin:0;font-size:12.5px;color:var(--muted);">
+            To avoid single-platform bias toward Tabelog, 60% of the score is anchored in a <strong>multi-platform baseline incorporating Google Maps ratings, Ikkyu.com ratings, Tabelog scores, Michelin/craft lineage, lunch value, and booking access</strong>. The remaining 40% adds an orthogonal momentum signal: the unweighted share of reviews rated ≥ 4.0 among the most recent up to 20 scored reviews (k / n), stabilized via Beta-Binomial Empirical Bayes shrinkage for low-n spots (n = 3 or 8):
+          </p>
+          <div class="formula mono">
+            p̂ᵢ = (kᵢ + m · p₀) / (nᵢ + m)<br />
+            p₀ = 271 / 385 ≈ 0.7039, &nbsp; m = 5<br />
+            Scoreᵢ = (1 − w) · Baseᵢ + w · (100 · p̂ᵢ) &nbsp; [Default w = 0.40]
+          </div>
+          <p style="margin:0;font-size:12px;color:var(--muted);">
+            Baseᵢ (out of 100) sums Lineage/Craft (30) + Cross-Platform Gap vs. Google Maps/Ikkyu (25) + Lunch Value (25) + Booking Realism (20). This is a personal exploratory hobby model—not a hypothesis test or an official platform metric. Use the sensitivity slider above to test ranking robustness across weights.
+          </p>
+        `,
+        methodRight: `
+          <h3 class="serif" style="margin:0 0 6px;font-size:15px;">Interpretation &amp; Audit Notes</h3>
+          <p style="margin:0 0 8px;font-size:12.5px;color:var(--muted);">
+            All 21 restaurants are well-regarded counters. Even spots with lower recent unweighted ≥ 4.0 shares on Tabelog often carry Michelin stars or 4.8–5.0 ratings on Google Maps and Ikkyu.com—reflecting differences in reviewer demographics, expectations, and scoring scales across platforms.
+          </p>
+          <p style="margin:0 0 8px;font-size:12.5px;color:var(--muted);">
+            <strong>Small-Sample Reference Shops:</strong> Sushi Takenami (2/3, rebranded Jul 2026) and Sushidokoro Shishi (4/8, 2nd-chef regime since spring 2026) have small review counts and are shown via Empirical Bayes shrinkage as reference values.
+          </p>
+          <p style="margin:0;font-size:12.5px;color:var(--muted);">
+            <strong>Excluded / Reference Only:</strong> Yoshio (Tsukiji — status-pending on Tabelog at audit; phone-only reference) and Ginza Sushi Kihaku (17–18 course lunch is ¥28,000–¥30,800; under-¥15k options are 9–10 items). Always confirm latest prices and schedules on booking platforms before visiting.
+          </p>
+        `,
+        ctaHtml: `
+          <div>
+            <div class="serif" style="font-size:16px;font-weight:700;margin-bottom:3px;">Which Tokyo food genre should we analyze next?</div>
+            <div style="font-size:12.5px;color:var(--muted);">Yakitori, Yakiniku, Italian, Tempura, Chinese — drop your request in the comments on Instagram (@hiro__log)!</div>
+          </div>
+          <a class="cta-btn" href="https://www.instagram.com/hiro__log/" target="_blank" rel="noopener">Request on @hiro__log →</a>
+        `,
+        footerHtml: `Created for fun by <strong><a href="https://www.instagram.com/hiro__log/" target="_blank" rel="noopener">@hiro__log</a></strong> · Personal exploratory project based on public &amp; observed data as of Dec 2026`
+      }
+    };
+
     const SHOPS = [
       {
-        name: "銀座 鼓空", short: "鼓空", area: "銀座1丁目", visit: "visited",
+        id: "kokuu", visit: "visited",
+        name: "銀座 鼓空", nameEn: "Ginza Kokuu", short: "鼓空", shortEn: "Kokuu",
+        area: "銀座1丁目", areaEn: "Ginza 1-chome",
         A: 24, B: 23, C: 22, D: 12, k: 20, n: 20,
-        lunch: 13200, night: 36300, items: "14品", is14: true,
+        lunch: 13200, night: 36300, items: "14品", itemsEn: "14 courses", is14: true,
         weekday: true, weekend: true,
-        tabelog: "食べログ 3.1〜3.5(約60)", other: "一休 4.9",
-        days: "月〜土（日祝休）", book: "一休 / 公式 / OMAKASE JE",
-        note: "2026年1月開業・檜7席カウンター。直近20/20（100%）が4.0以上という際立った観測結果。食べログ総合点（3.1〜3.5台）との差が大きく、夜36,300円に対し昼13,200円（サなし・64% OFF）という構成も光る。"
+        tabelog: "食べログ 3.1〜3.5(約60)", tabelogEn: "Tabelog 3.1–3.5 (~60)",
+        other: "一休 4.9", otherEn: "Ikkyu 4.9",
+        days: "月〜土（日祝休）", daysEn: "Mon–Sat (Closed Sun/Hol)",
+        book: "一休 / 公式 / OMAKASE JE", bookEn: "Ikkyu / Official / OMAKASE JE",
+        note: "2026年1月開業・檜7席カウンター。直近20/20（100%）が4.0以上という際立った観測結果。食べログ総合点（3.1〜3.5台）との差が大きく、夜36,300円に対し昼13,200円（サなし・64% OFF）という構成も光る。",
+        noteEn: "Opened Jan 2026; 7-seat hinoki counter. Remarkable 20/20 (100%) recent ≥ 4.0 share despite a 3.1–3.5 headline score, offering a 64% discount vs. its ¥36,300 dinner (¥13,200 tax-in, no service fee)."
       },
       {
-        name: "鮨 桂太", short: "桂太", area: "築地", visit: "visited",
+        id: "keita", visit: "visited",
+        name: "鮨 桂太", nameEn: "Sushi Keita", short: "桂太", shortEn: "Keita",
+        area: "築地", areaEn: "Tsukiji",
         A: 30, B: 14, C: 24, D: 12, k: 20, n: 20,
-        lunch: 14000, night: 26000, items: "16〜18品", is14: false,
+        lunch: 14000, night: 26000, items: "16〜18品", itemsEn: "16–18 courses", is14: false,
         weekday: true, weekend: true,
-        tabelog: "食べログ 3.80(490)", other: "マップ 4.5",
-        days: "水・土限定", book: "OMAKASE（毎月1日）",
-        note: "連続ミシュラン1つ星 × 直近20/20（100%）。14,000円・サービス料なしで16〜18品という王道の完成度。水・土限定ゆえ枠は限られるが、データ上も揺るぎない上位常連。"
+        tabelog: "食べログ 3.80(490)", tabelogEn: "Tabelog 3.80 (490)",
+        other: "Googleマップ 4.5", otherEn: "Google Maps 4.5",
+        days: "水・土限定", daysEn: "Wed & Sat only",
+        book: "OMAKASE（毎月1日）", bookEn: "OMAKASE (1st of month)",
+        note: "連続ミシュラン1つ星 × 直近20/20（100%）。14,000円・サービス料なしで16〜18品という王道の完成度。水・土限定ゆえ枠は限られるが、データ上も揺るぎない上位常連。",
+        noteEn: "Consecutive Michelin 1-star paired with a spotless 20/20 (100%) recent share. ¥14,000 all-in (0% service fee) for 16–18 courses makes it a benchmark classic despite tight Wed/Sat slots."
       },
       {
-        name: "鮨 和紀", short: "和紀", area: "西麻布", visit: "visited",
+        id: "kazuki", visit: "visited",
+        name: "鮨 和紀", nameEn: "Sushi Kazuki", short: "和紀", shortEn: "Kazuki",
+        area: "西麻布", areaEn: "Nishi-Azabu",
         A: 25, B: 22, C: 24, D: 14, k: 18, n: 20,
-        lunch: 8800, night: 35000, items: "14〜16品", is14: true,
+        lunch: 8800, night: 35000, items: "14〜16品", itemsEn: "14–16 courses", is14: true,
         weekday: true, weekend: true,
-        tabelog: "食べログ 3.54(64)", other: "マップ 4.6",
-        days: "不定休（要予約確認）", book: "一休 / TableCheck",
-        note: "銀座鮨青木出身、看板なしの地下隠れ家。夜35,000円に対して昼8,800円（75% OFF・一休経由でランチ枠確認済）で直近18/20（90%）という、価格優位性と満足度の両立が突出したデータ結果。"
+        tabelog: "食べログ 3.54(64)", tabelogEn: "Tabelog 3.54 (64)",
+        other: "Googleマップ 4.6", otherEn: "Google Maps 4.6",
+        days: "不定休（要予約確認）", daysEn: "Irregular (check Ikkyu)",
+        book: "一休 / TableCheck", bookEn: "Ikkyu / TableCheck",
+        note: "銀座鮨青木出身、看板なしの地下隠れ家。夜35,000円に対して昼8,800円（75% OFF・一休経由でランチ枠確認済）で直近18/20（90%）という、価格優位性と満足度の両立が突出したデータ結果。",
+        noteEn: "Ex-Ginza Sushi Aoki hideaway with no sign outside. ¥8,800 lunch (75% off its ¥35,000 dinner; active lunch verified via Ikkyu) with an impressive 18/20 (90%) recent ≥ 4.0 share."
       },
       {
-        name: "銀座 鮨 守", short: "守", area: "銀座7丁目", visit: "next",
+        id: "mamoru", visit: "next",
+        name: "銀座 鮨 守", nameEn: "Ginza Sushi Mamoru", short: "守", shortEn: "Mamoru",
+        area: "銀座7丁目", areaEn: "Ginza 7-chome",
         A: 26, B: 22, C: 22, D: 17, k: 12, n: 14,
-        lunch: 13200, night: 33000, items: "約16品", is14: false,
+        lunch: 13200, night: 33000, items: "約16品", itemsEn: "~16 courses", is14: false,
         weekday: true, weekend: true,
-        tabelog: "食べログ 3.53", other: "マップ 4.9(200+)",
-        days: "火〜日（月曜休）", book: "TableCheck / 一休",
-        note: "かねさか・すし家11年修業。採点母数14件のうち12件（85.7%）が4.0以上、マップ評価4.9。日曜ランチにも対応しており、実力と行きやすさのバランスが際立つ。今回の分析結果を受けて近日訪問予定！"
+        tabelog: "食べログ 3.53", tabelogEn: "Tabelog 3.53",
+        other: "Googleマップ 4.9(200+)", otherEn: "Google Maps 4.9 (200+)",
+        days: "火〜日（月曜休）", daysEn: "Tue–Sun (Closed Mon)",
+        book: "TableCheck / 一休", bookEn: "TableCheck / Ikkyu",
+        note: "かねさか・すし家11年修業。採点母数14件のうち12件（85.7%）が4.0以上、Googleマップ評価4.9。日曜ランチにも対応しており、実力と行きやすさのバランスが際立つ。今回の分析結果を受けて近日訪問予定！",
+        noteEn: "11 years training at Kanesaka & Sushi-ya. 12/14 (85.7%) recent ≥ 4.0 share plus 4.9 Google Maps rating and Sunday lunch access. Inspired by this analysis, I'm visiting next!"
       },
       {
-        name: "鮨 野儀", short: "野儀", area: "八丁堀・新富町", visit: "pick",
+        id: "nogi", visit: "pick",
+        name: "鮨 野儀", nameEn: "Sushi Nogi", short: "野儀", shortEn: "Nogi",
+        area: "八丁堀・新富町", areaEn: "Hatchobori / Shintomicho",
         A: 26, B: 23, C: 23, D: 17, k: 16, n: 20,
-        lunch: 12000, night: 33000, items: "約15品", is14: false,
+        lunch: 12000, night: 33000, items: "約15品", itemsEn: "~15 courses", is14: false,
         weekday: true, weekend: true,
-        tabelog: "食べログ 3.54(66)", other: "マップ 4.8(45)",
-        days: "月〜土（日祝休）", book: "TableCheck / 一休 / OMAKASE JE",
-        note: "分とく山11年 → すし通二代目、2025年3月開業。夜33,000円に対し昼12,000円（サなし・64% OFF）で直近16/20（80%）。和食つまみ＋握りの構成と予約の現実性は事前スコア1位。神8のうち4店訪問済みの中で、実際の鮨好きとしての個人イチオシ。"
+        tabelog: "食べログ 3.54(66)", tabelogEn: "Tabelog 3.54 (66)",
+        other: "Googleマップ 4.8(45)", otherEn: "Google Maps 4.8 (45)",
+        days: "月〜土（日祝休）", daysEn: "Mon–Sat (Closed Sun/Hol)",
+        book: "TableCheck / 一休 / OMAKASE JE", bookEn: "TableCheck / Ikkyu / OMAKASE JE",
+        note: "分とく山11年 → すし通二代目、2025年3月開業。夜33,000円に対し昼12,000円（サなし・64% OFF）で直近16/20（80%）。和食つまみ＋握りの構成と予約の現実性は事前スコア1位。神8のうち4店訪問済みの中で、実際の鮨好きとしての個人イチオシ。",
+        noteEn: "Ex-Waketokuyama (11 yrs) & 2nd-gen Sushi Tsu head chef; opened Mar 2025. ¥12,000 all-in (64% off dinner) with 16/20 (80%) and #1 baseline score. Among the 4 Top-8 spots I've dined at, this is my personal favorite."
       },
       {
-        name: "神田錦町 鮨 たか晴", short: "たか晴", area: "竹橋・神田",
+        id: "takaharu",
+        name: "神田錦町 鮨 たか晴", nameEn: "Sushi Takaharu", short: "たか晴", shortEn: "Takaharu",
+        area: "竹橋・神田", areaEn: "Takebashi / Kanda",
         A: 27, B: 21, C: 19, D: 16, k: 18, n: 20,
-        lunch: 13200, night: 22000, items: "14品", is14: true,
+        lunch: 13200, night: 22000, items: "14品", itemsEn: "14 courses", is14: true,
         weekday: true, weekend: true,
-        tabelog: "食べログ 3.57〜3.74", other: "マップ 4.6",
-        days: "月火木〜日（水曜休）", book: "TableCheck / 食べログ / 電話",
-        note: "2024年7月開業・ミシュラン掲載・銀座久兵衛11年修業。直近18/20（90%）という高い安定感がデータに表れ、14品枠から堂々の上位8強入り。"
+        tabelog: "食べログ 3.57〜3.74", tabelogEn: "Tabelog 3.57–3.74",
+        other: "Googleマップ 4.6", otherEn: "Google Maps 4.6",
+        days: "月火木〜日（水曜休）", daysEn: "Mon/Tue/Thu–Sun (Closed Wed)",
+        book: "TableCheck / 食べログ / 電話", bookEn: "TableCheck / Tabelog / Phone",
+        note: "2024年7月開業・ミシュラン掲載・銀座久兵衛11年修業。直近18/20（90%）という高い安定感がデータに表れ、14品枠から堂々の上位8強入り。",
+        noteEn: "Opened Jul 2024; Michelin Selected; 11 years at Ginza Kyubey. A rock-solid 18/20 (90%) recent share propels this 14-course lunch straight into the Top 8."
       },
       {
-        name: "銀座 鮨 佑", short: "佑", area: "東銀座",
+        id: "yu",
+        name: "銀座 鮨 佑", nameEn: "Ginza Sushi Yu", short: "佑", shortEn: "Yu",
+        area: "東銀座", areaEn: "Higashi-Ginza",
         A: 26, B: 20, C: 19, D: 15, k: 19, n: 20,
-        lunch: 15000, night: 30000, items: "13〜14品", is14: true,
+        lunch: 15000, night: 30000, items: "13〜14品", itemsEn: "13–14 courses", is14: true,
         weekday: true, weekend: true,
-        tabelog: "食べログ 3.45〜3.59", other: "マップ 4.8",
-        days: "月〜土（一休は月〜金）", book: "TableCheck / 一休",
-        note: "食べログ総合3.5台ながら直近19/20（95%）という高水準を観測。2025年10月よりTableCheckへ移行。公式表記は握り12貫＋お椀（計13品、実食14品前後）の境界枠。"
+        tabelog: "食べログ 3.45〜3.59", tabelogEn: "Tabelog 3.45–3.59",
+        other: "Googleマップ 4.8", otherEn: "Google Maps 4.8",
+        days: "月〜土（一休は月〜金）", daysEn: "Mon–Sat (Ikkyu Mon–Fri)",
+        book: "TableCheck / 一休", bookEn: "TableCheck / Ikkyu",
+        note: "食べログ総合3.5台ながら直近19/20（95%）という高水準を観測。2025年10月よりTableCheckへ移行。公式表記は握り12貫＋お椀（計13品、実食14品前後）の境界枠。",
+        noteEn: "19/20 (95%) recent ≥ 4.0 share tucked under a 3.5-tier headline score. Migrated to TableCheck in Oct 2025. Officially lists 12 nigiri + soup (13 items; ~14 in practice)."
       },
       {
-        name: "すし いわお", short: "いわお", area: "赤坂（浄土寺）",
+        id: "iwao",
+        name: "すし いわお", nameEn: "Sushi Iwao", short: "いわお", shortEn: "Iwao",
+        area: "赤坂（浄土寺）", areaEn: "Akasaka (Jodo-ji)",
         A: 26, B: 19, C: 25, D: 16, k: 16, n: 20,
-        lunch: 9900, night: 22000, items: "全19品", is14: false,
+        lunch: 9900, night: 22000, items: "全19品", itemsEn: "19 courses", is14: false,
         weekday: true, weekend: false,
-        tabelog: "食べログ 3.6台(180+)", other: "マップ 4.3〜4.7",
-        days: "平日中心（火〜金・土日祝休）", book: "TableCheck / 一休",
-        note: "元ミシュラン1つ星「銀座いわ」料理長、浄土寺境内の一軒家。昼9,900円（サなし）・全19品で直近16/20（80%）。土日祝休の平日中心営業だが、平日ランチ狙いなら屈指の選択肢。"
+        tabelog: "食べログ 3.6台(180+)", tabelogEn: "Tabelog ~3.6 (180+)",
+        other: "Googleマップ 4.3〜4.7", otherEn: "Google Maps 4.3–4.7",
+        days: "平日中心（火〜金・土日祝休）", daysEn: "Weekdays (Tue–Fri; Closed Sat/Sun)",
+        book: "TableCheck / 一休", bookEn: "TableCheck / Ikkyu",
+        note: "元ミシュラン1つ星「銀座いわ」料理長、浄土寺境内の一軒家。昼9,900円（サなし）・全19品で直近16/20（80%）。土日祝休の平日中心営業だが、平日ランチ狙いなら屈指の選択肢。",
+        noteEn: "Former Michelin 1-star Ginza Iwa head chef in a temple-grounds house. ¥9,900 all-in for 19 courses with 16/20 (80%) recent share—outstanding if you can make a weekday lunch."
       },
       {
-        name: "鮨 いしやま（2番手）", short: "いしやま", area: "銀座3丁目",
+        id: "ishiyama",
+        name: "鮨 いしやま（2番手）", nameEn: "Sushi Ishiyama (2nd Chef)", short: "いしやま", shortEn: "Ishiyama",
+        area: "銀座3丁目", areaEn: "Ginza 3-chome",
         A: 28, B: 17, C: 22, D: 14, k: 15, n: 20,
-        lunch: 13200, night: 28000, items: "計18品", is14: false,
+        lunch: 13200, night: 28000, items: "計18品", itemsEn: "18 courses", is14: false,
         weekday: true, weekend: true,
-        tabelog: "食べログ 3.8〜3.9(300+)", other: "マップ 4.5〜4.7",
-        days: "火〜土（月曜休）", book: "TableCheck",
-        note: "かねさか→すし家出身の百名店。個室カウンターの2番手おまかせランチ（13,200円・18品）が現役稼働中で、直近も15/20（75%）と安定した高水準。"
+        tabelog: "食べログ 3.8〜3.9(300+)", tabelogEn: "Tabelog 3.8–3.9 (300+)",
+        other: "Googleマップ 4.5〜4.7", otherEn: "Google Maps 4.5–4.7",
+        days: "火〜土（月曜休）", daysEn: "Tue–Sat (Closed Mon)",
+        book: "TableCheck", bookEn: "TableCheck",
+        note: "かねさか→すし家出身の百名店。個室カウンターの2番手おまかせランチ（13,200円・18品）が現役稼働中で、直近も15/20（75%）と安定した高水準。",
+        noteEn: "Hyakumeiten counter by an ex-Kanesaka/Sushi-ya master. Its private-counter 2nd-chef lunch (¥13,200, 18 courses) remains active with a steady 15/20 (75%) recent share."
       },
       {
-        name: "鮓 かね庄", short: "かね庄", area: "浅草・観音裏",
+        id: "kanesho",
+        name: "鮓 かね庄", nameEn: "Sushi Kanesho", short: "かね庄", shortEn: "Kanesho",
+        area: "浅草・観音裏", areaEn: "Asakusa (Kannon-ura)",
         A: 29, B: 17, C: 22, D: 15, k: 14, n: 20,
-        lunch: 13000, night: 25000, items: "15〜17品", is14: false,
+        lunch: 13000, night: 25000, items: "15〜17品", itemsEn: "15–17 courses", is14: false,
         weekday: true, weekend: true,
-        tabelog: "食べログ 3.88〜3.9", other: "マップ 4.6(180+)",
-        days: "水〜日祝（第1・3日休）", book: "TableCheck(1.3万) / OMAKASE(1.5万)",
-        note: "寛八16年修業・ミシュラン掲載・百名店。3.9近い名店ゆえ期待値も高いなかで14/20（70%）と堅実推移。TableCheck（13,000円）とOMAKASE（15,000円）でコース設定が異なる点に注意。"
+        tabelog: "食べログ 3.88〜3.9", tabelogEn: "Tabelog 3.88–3.9",
+        other: "Googleマップ 4.6(180+)", otherEn: "Google Maps 4.6 (180+)",
+        days: "水〜日祝（第1・3日休）", daysEn: "Wed–Sun/Hol (Closed 1st/3rd Sun)",
+        book: "TableCheck(1.3万) / OMAKASE(1.5万)", bookEn: "TableCheck (¥13k) / OMAKASE (¥15k)",
+        note: "寛八16年修業・ミシュラン掲載・百名店。3.9近い名店ゆえ期待値も高いなかで14/20（70%）と堅実推移。TableCheck（13,000円）とOMAKASE（15,000円）でコース設定が異なる点に注意。",
+        noteEn: "Michelin Selected & Hyakumeiten veteran (16 yrs at Kanpachi). Solid 14/20 (70%) amid sky-high expectations (~3.9 Tabelog). Note platform tier split: ¥13,000 on TableCheck vs. ¥15,000 on OMAKASE."
       },
       {
-        name: "鮨 もりなり", short: "もりなり", area: "築地・東銀座",
+        id: "molinari",
+        name: "鮨 もりなり", nameEn: "Sushi Molinari", short: "もりなり", shortEn: "Molinari",
+        area: "築地・東銀座", areaEn: "Tsukiji / Higashi-Ginza",
         A: 24, B: 23, C: 21, D: 14, k: 14, n: 20,
-        lunch: 12100, night: 16500, items: "14貫(計17品)", is14: false,
+        lunch: 12100, night: 16500, items: "14貫(計17品)", itemsEn: "14 nigiri (~17 total)", is14: false,
         weekday: false, weekend: true,
-        tabelog: "食べログ 3.27〜3.4", other: "マップ 4.8",
-        days: "土日祝中心（月木金昼休・水休）", book: "TableCheck / 一休",
-        note: "銀座「小笹寿し」出身。食べログ3.27前後に対して直近14/20（70%）が4.0以上と、総合点と直近満足度に良いギャップがある。公式「おきまり14貫」12,100円（サなし）。"
+        tabelog: "食べログ 3.27〜3.4", tabelogEn: "Tabelog 3.27–3.4",
+        other: "Googleマップ 4.8", otherEn: "Google Maps 4.8",
+        days: "土日祝中心（月木金昼休・水休）", daysEn: "Weekends/Hol (Closed Wed; no Mon/Thu/Fri lunch)",
+        book: "TableCheck / 一休", bookEn: "TableCheck / Ikkyu",
+        note: "銀座「小笹寿し」出身。食べログ3.27前後に対して直近14/20（70%）が4.0以上と、総合点と直近満足度に良いギャップがある。公式「おきまり14貫」12,100円（サなし）。",
+        noteEn: "Ex-Ginza Kozasa-zushi. 14/20 (70%) recent ≥ 4.0 share outpaces its ~3.27 headline score; official 14-piece nigiri set is ¥12,100 all-in."
       },
       {
-        name: "つくし寿司", short: "つくし寿司", area: "広尾",
+        id: "tsukushi",
+        name: "つくし寿司", nameEn: "Tsukushi Sushi", short: "つくし寿司", shortEn: "Tsukushi",
+        area: "広尾", areaEn: "Hiroo",
         A: 26, B: 22, C: 22, D: 16, k: 12, n: 20,
-        lunch: 10000, night: 21780, items: "14品", is14: true,
+        lunch: 10000, night: 21780, items: "14品", itemsEn: "14 courses", is14: true,
         weekday: true, weekend: true,
-        tabelog: "食べログ 3.72", other: "高評価推移",
-        days: "月〜土（日休・不定休）", book: "OMAKASE / 食べログ",
-        note: "2026年5月開業・日本料理「佐々」系の新星。食べログ3.72の注目店に対し、直近無加重4.0+比率は12/20（60%）。10,000円・4部制（完全キャッシュレス）の通いやすさは魅力。"
+        tabelog: "食べログ 3.72", tabelogEn: "Tabelog 3.72",
+        other: "高評価推移", otherEn: "Strong buzz",
+        days: "月〜土（日休・不定休）", daysEn: "Mon–Sat (Closed Sun + irreg.)",
+        book: "OMAKASE / 食べログ", bookEn: "OMAKASE / Tabelog",
+        note: "2026年5月開業・日本料理「佐々」系の新星。食べログ3.72の注目店に対し、直近無加重4.0+比率は12/20（60%）。10,000円・4部制（完全キャッシュレス）の通いやすさは魅力。",
+        noteEn: "Opened May 2026 by Michelin-starred Sasa group (Tabelog 3.72). Unweighted recent share sits at 12/20 (60%); ¥10,000 all-in across 4 daily lunch slots (cashless) offers great accessibility."
       },
       {
-        name: "鮨 喜へい", short: "喜へい", area: "自由が丘",
+        id: "kihei",
+        name: "鮨 喜へい", nameEn: "Sushi Kihei", short: "喜へい", shortEn: "Kihei",
+        area: "自由が丘", areaEn: "Jiyugaoka",
         A: 24, B: 23, C: 23, D: 13, k: 13, n: 20,
-        lunch: 11000, night: 18000, items: "18〜20品", is14: false,
+        lunch: 11000, night: 18000, items: "18〜20品", itemsEn: "18–20 courses", is14: false,
         weekday: false, weekend: true,
-        tabelog: "食べログ 3.50前後(70+)", other: "マップ 4.9(30)",
-        days: "土日祝のみ（12:00）", book: "TableCheck / 食べログ",
-        note: "2026年5月開業、「鮨 つきうだ」二番手独立。土日祝11,000円で18〜20品という充実度とマップ4.9の高評価に対し、食べログ直近は13/20（65%）と堅実な推移。"
+        tabelog: "食べログ 3.50前後(70+)", tabelogEn: "Tabelog ~3.50 (70+)",
+        other: "Googleマップ 4.9(30)", otherEn: "Google Maps 4.9 (30)",
+        days: "土日祝のみ（12:00）", daysEn: "Sat/Sun/Hol only (12:00)",
+        book: "TableCheck / 食べログ", bookEn: "TableCheck / Tabelog",
+        note: "2026年5月開業、「鮨 つきうだ」二番手独立。土日祝11,000円で18〜20品という充実度とマップ4.9の高評価に対し、食べログ直近は13/20（65%）と堅実な推移。",
+        noteEn: "Opened May 2026 by former Sushi Tsukiuda 2nd chef. Generous 18–20 courses for ¥11,000 on weekends with Google Maps 4.9 and a steady 13/20 (65%) recent share."
       },
       {
-        name: "鮨 たけなみ（旧：竹浪）", short: "たけなみ", area: "南麻布",
+        id: "takenami",
+        name: "鮨 たけなみ（旧：竹浪）", nameEn: "Sushi Takenami", short: "たけなみ", shortEn: "Takenami",
+        area: "南麻布", areaEn: "Minami-Azabu",
         A: 26, B: 19, C: 21, D: 15, k: 2, n: 3,
-        lunch: 13200, night: 27500, items: "約15品", is14: false,
+        lunch: 13200, night: 27500, items: "約15品", itemsEn: "~15 courses", is14: false,
         weekday: true, weekend: true,
-        tabelog: "食べログ 3.7〜3.8台", other: "マップ 4.4〜4.6",
-        days: "火〜土（前日迄要予約）", book: "OMAKASE JE / ポケコン / 公式",
-        note: "2026年7月に「麻布三之橋 竹浪」から屋号変更（内容・価格変更なし）。新ページ上の採点母数が3件（2/3）の段階につき、経験ベイズ縮小推定による参考スコアとして掲載。"
+        tabelog: "食べログ 3.7〜3.8台", tabelogEn: "Tabelog 3.7–3.8",
+        other: "Googleマップ 4.4〜4.6", otherEn: "Google Maps 4.4–4.6",
+        days: "火〜土（前日迄要予約）", daysEn: "Tue–Sat (book by day before)",
+        book: "OMAKASE JE / ポケコン / 公式", bookEn: "OMAKASE JE / Pocket Concierge",
+        note: "2026年7月に「麻布三之橋 竹浪」から屋号変更（内容・価格変更なし）。新ページ上の採点母数が3件（2/3）の段階につき、経験ベイズ縮小推定による参考スコアとして掲載。",
+        noteEn: "Rebranded from Azabu Sannohashi Takenami in Jul 2026 (same menu & ¥13,200 price). Only 3 scored reviews (2/3) on the new page—shown as an Empirical Bayes reference score."
       },
       {
-        name: "匠 鮨 おわな（水曜2番手）", short: "おわな", area: "恵比寿",
+        id: "owana",
+        name: "匠 鮨 おわな（水曜2番手）", nameEn: "Takumi Sushi Owana (Wed)", short: "おわな", shortEn: "Owana",
+        area: "恵比寿", areaEn: "Ebisu",
         A: 27, B: 18, C: 24, D: 11, k: 13, n: 20,
-        lunch: 9680, night: 29000, items: "全15品", is14: false,
+        lunch: 9680, night: 29000, items: "全15品", itemsEn: "15 courses", is14: false,
         weekday: true, weekend: false,
-        tabelog: "食べログ 3.63〜3.71", other: "マップ 4.6(200+)",
-        days: "水曜限定（6名・12:00）", book: "TableCheck / PayPayグルメ",
-        note: "四谷「すし匠」出身・百名店。水曜限定・二番手担当の9,680円（夜比67% OFF）は希少性が高く、直近13/20（65%）。土曜ランチは29,000円〜となる点に留意。"
+        tabelog: "食べログ 3.63〜3.71", tabelogEn: "Tabelog 3.63–3.71",
+        other: "Googleマップ 4.6(200+)", otherEn: "Google Maps 4.6 (200+)",
+        days: "水曜限定（6名・12:00）", daysEn: "Wed only (6 seats, 12:00)",
+        book: "TableCheck / PayPayグルメ", bookEn: "TableCheck / PayPay Gourmet",
+        note: "四谷「すし匠」出身・百名店。水曜限定・二番手担当の9,680円（夜比67% OFF）は希少性が高く、直近13/20（65%）。土曜ランチは29,000円〜となる点に留意。",
+        noteEn: "Sushi Sho lineage Hyakumeiten. Rare Wednesday-only 2nd-chef counter at ¥9,680 (67% off dinner) with 13/20 (65%) recent share. Note Saturday lunch is ¥29,000+."
       },
       {
-        name: "冨所", short: "冨所", area: "御成門・新橋",
+        id: "tomidokoro",
+        name: "冨所", nameEn: "Tomidokoro", short: "冨所", shortEn: "Tomidokoro",
+        area: "御成門・新橋", areaEn: "Onarimon / Shimbashi",
         A: 29, B: 15, C: 21, D: 14, k: 13, n: 20,
-        lunch: 15000, night: 25000, items: "約16品", is14: false,
+        lunch: 15000, night: 25000, items: "約16品", itemsEn: "~16 courses", is14: false,
         weekday: true, weekend: true,
-        tabelog: "食べログ 3.9台(Bronze)", other: "マップ 4.3〜4.7",
-        days: "不定休（6〜8席）", book: "TableCheck / 電話限定",
-        note: "Bronze受賞の正統派名店。目の肥えたレビュアー層や高い期待値を背景に直近は13/20（65%）。15,000円（にぎり14貫＋玉子椀・サなし）はTableCheckまたは電話限定（一休は33,000円コースのみ）。"
+        tabelog: "食べログ 3.9台(Bronze)", tabelogEn: "Tabelog ~3.9 (Bronze)",
+        other: "Googleマップ 4.3〜4.7", otherEn: "Google Maps 4.3–4.7",
+        days: "不定休（6〜8席）", daysEn: "Irregular (6–8 seats)",
+        book: "TableCheck / 電話限定", bookEn: "TableCheck / Phone only",
+        note: "Bronze受賞の正統派名店。目の肥えたレビュアー層や高い期待値を背景に直近は13/20（65%）。15,000円（にぎり14貫＋玉子椀・サなし）はTableCheckまたは電話限定（一休は33,000円コースのみ）。",
+        noteEn: "Tabelog Bronze classic. 13/20 (65%) among seasoned, discerning diners. Book the ¥15,000 nigiri lunch strictly via TableCheck or phone (Ikkyu only sells the ¥33,000 course)."
       },
       {
-        name: "銀座 鮨 杉澤", short: "杉澤", area: "銀座6丁目",
+        id: "sugisawa",
+        name: "銀座 鮨 杉澤", nameEn: "Ginza Sushi Sugisawa", short: "杉澤", shortEn: "Sugisawa",
+        area: "銀座6丁目", areaEn: "Ginza 6-chome",
         A: 27, B: 20, C: 22, D: 16, k: 10, n: 20,
-        lunch: 12000, night: 27000, items: "14品", is14: true,
+        lunch: 12000, night: 27000, items: "14品", itemsEn: "14 courses", is14: true,
         weekday: true, weekend: true,
-        tabelog: "食べログ 3.5〜3.6", other: "一休 4.82",
-        days: "月〜土（日曜休）", book: "TableCheck / 一休限定",
-        note: "銀座鮨青木17年修業・一休4.82の高評価店。食べログ直近20件の4.0+比率は10/20（50%）となり、媒体や重視するポイントによって印象が異なるデータ傾向。12,000円「若松」はTableCheck・一休経由限定。"
+        tabelog: "食べログ 3.5〜3.6", tabelogEn: "Tabelog 3.5–3.6",
+        other: "一休 4.82", otherEn: "Ikkyu 4.82",
+        days: "月〜土（日曜休）", daysEn: "Mon–Sat (Closed Sun)",
+        book: "TableCheck / 一休限定", bookEn: "TableCheck / Ikkyu only",
+        note: "銀座鮨青木17年修業・一休4.82の高評価店。食べログ直近20件の4.0+比率は10/20（50%）となり、媒体や重視するポイントによって印象が異なるデータ傾向。12,000円「若松」はTableCheck・一休経由限定。",
+        noteEn: "17 years at Ginza Sushi Aoki; rated 4.82 on Ikkyu while Tabelog recent ≥ 4.0 share is 10/20 (50%)—illustrating cross-platform preference differences. Book the ¥12,000 Wakamatsu set via TableCheck or Ikkyu."
       },
       {
-        name: "鮨処 しし", short: "しし", area: "大森",
+        id: "shishi",
+        name: "鮨処 しし", nameEn: "Sushidokoro Shishi", short: "しし", shortEn: "Shishi",
+        area: "大森", areaEn: "Omori",
         A: 26, B: 24, C: 20, D: 12, k: 4, n: 8,
-        lunch: 13200, night: 13200, items: "15〜16品", is14: false,
+        lunch: 13200, night: 13200, items: "15〜16品", itemsEn: "15–16 courses", is14: false,
         weekday: false, weekend: true,
-        tabelog: "食べログ 3.23(82)", other: "マップ 4.6(33)",
-        days: "土曜限定（12:00〜14:30）", book: "国内公式 / 食べログ / 電話",
-        note: "2026年春より二番手が引き継ぐ新体制へ移行し、国内公式で13,200円（税込サ込）に改定（英語/OMAKASE JE枠は16,000円表記のため注意）。採点母数8件（4/8）のため縮小推定による参考値。"
+        tabelog: "食べログ 3.23(82)", tabelogEn: "Tabelog 3.23 (82)",
+        other: "Googleマップ 4.6(33)", otherEn: "Google Maps 4.6 (33)",
+        days: "土曜限定（12:00〜14:30）", daysEn: "Sat only (12:00–14:30)",
+        book: "国内公式 / 食べログ / 電話", bookEn: "JP Official / Tabelog / Phone",
+        note: "2026年春より二番手が引き継ぐ新体制へ移行し、国内公式で13,200円（税込サ込）に改定（英語/OMAKASE JE枠は16,000円表記のため注意）。採点母数8件（4/8）のため縮小推定による参考値。",
+        noteEn: "Transitioned to 2nd-chef leadership in spring 2026 at ¥13,200 all-in via JP official site (note inbound OMAKASE JE lists ¥16,000). Small sample (4/8) shown via Empirical Bayes shrinkage."
       },
       {
-        name: "鮨 久いち", short: "久いち", area: "奥浅草",
+        id: "hisaichi",
+        name: "鮨 久いち", nameEn: "Sushi Hisaichi", short: "久いち", shortEn: "Hisaichi",
+        area: "奥浅草", areaEn: "Oku-Asakusa",
         A: 27, B: 18, C: 21, D: 16, k: 10, n: 20,
-        lunch: 13200, night: 23100, items: "約17〜19品", is14: false,
+        lunch: 13200, night: 23100, items: "約17〜19品", itemsEn: "~17–19 courses", is14: false,
         weekday: true, weekend: true,
-        tabelog: "食べログ 3.66(220+)", other: "マップ 4.5",
-        days: "火〜日（月曜休）", book: "公式WEB / 電話 / 食べログ",
-        note: "銀座久兵衛17年修業・2005年開業の独立老舗・元百名店。砂糖不使用の2種シャリと穴子に定評があり総合3.66と高評価の一方、直近無加重4.0+比率は10/20（50%）という落ち着いた分布。ランチ「九谷」13,200円（サなし）。"
+        tabelog: "食べログ 3.66(220+)", tabelogEn: "Tabelog 3.66 (220+)",
+        other: "Googleマップ 4.5", otherEn: "Google Maps 4.5",
+        days: "火〜日（月曜休）", daysEn: "Tue–Sun (Closed Mon)",
+        book: "公式WEB / 電話 / 食べログ", bookEn: "Official Site / Phone / Tabelog",
+        note: "銀座久兵衛17年修業・2005年開業の独立老舗・元百名店。砂糖不使用の2種シャリと穴子に定評があり総合3.66と高評価の一方、直近無加重4.0+比率は10/20（50%）という落ち着いた分布。ランチ「九谷」13,200円（サなし）。",
+        noteEn: "Independent veteran since 2005 (17 yrs at Ginza Kyubey; Tabelog 3.66). Renowned for two sugar-free shari styles and ¥13,200 Kutani lunch; recent unweighted ≥ 4.0 share sits at a calm 10/20 (50%)."
       },
       {
-        name: "鮨ひろうみ", short: "ひろうみ", area: "吉祥寺",
+        id: "hiroumi",
+        name: "鮨ひろうみ", nameEn: "Sushi Hiroumi", short: "ひろうみ", shortEn: "Hiroumi",
+        area: "吉祥寺", areaEn: "Kichijoji",
         A: 24, B: 23, C: 25, D: 14, k: 6, n: 20,
-        lunch: 8800, night: 16500, items: "全18品", is14: false,
+        lunch: 8800, night: 16500, items: "全18品", itemsEn: "18 courses", is14: false,
         weekday: true, weekend: true,
-        tabelog: "食べログ 3.58(214)", other: "マップ 4.8 / 一休 5.00",
-        days: "金土日祝（月曜休）", book: "TableCheck / 一休 / 食べログ",
-        note: "2024年4月開業・8,800円（サなし）で公式18品という破格の熟成江戸前。一休5.00・マップ4.8と予約媒体で非常に高い支持を集める一方、食べログ直近20件の4.0+比率は6/20（30%）と媒体差が最も興味深い好例。"
+        tabelog: "食べログ 3.58(214)", tabelogEn: "Tabelog 3.58 (214)",
+        other: "Googleマップ 4.8 / 一休 5.00", otherEn: "Google Maps 4.8 / Ikkyu 5.00",
+        days: "金土日祝（月曜休）", daysEn: "Fri–Sun & Hol (Closed Mon)",
+        book: "TableCheck / 一休 / 食べログ", bookEn: "TableCheck / Ikkyu / Tabelog",
+        note: "2024年4月開業・8,800円（サなし）で公式18品という破格の熟成江戸前。一休5.00・マップ4.8と予約媒体で非常に高い支持を集める一方、食べログ直近20件の4.0+比率は6/20（30%）と媒体差が最も興味深い好例。",
+        noteEn: "Opened Apr 2024; 18-course aged Edomae lunch for ¥8,800 all-in. Boasts 5.00 on Ikkyu & 4.8 on Maps alongside a 6/20 (30%) unweighted Tabelog recent share—a fascinating cross-platform contrast."
       },
       {
-        name: "宇田津 鮨", short: "宇田津", area: "中目黒",
+        id: "udatsu",
+        name: "宇田津 鮨", nameEn: "Udatsu Sushi", short: "宇田津", shortEn: "Udatsu",
+        area: "中目黒", areaEn: "Nakameguro",
         A: 29, B: 16, C: 23, D: 14, k: 6, n: 20,
-        lunch: 14520, night: 36300, items: "17品", is14: false,
+        lunch: 14520, night: 36300, items: "17品", itemsEn: "17 courses", is14: false,
         weekday: true, weekend: true,
-        tabelog: "食べログ 3.68(400+)", other: "連続ミシュラン1つ星",
-        days: "月〜日（不定休）", book: "OMAKASE / 一休 / ポケコン",
-        note: "2023〜2026連続ミシュラン1つ星・食べログ3.68（約400件）。夜36,300円に対し昼14,520円（60% OFF・ハーブ巻き含む17品）と魅力的だが、直近無加重4.0+比率は6/20（30%）。星付きならではの期待値や独自スタイルへの好みの幅が表れたデータ。"
+        tabelog: "食べログ 3.68(400+)", tabelogEn: "Tabelog 3.68 (400+)",
+        other: "連続ミシュラン1つ星", otherEn: "Michelin 1-Star",
+        days: "月〜日（不定休）", daysEn: "Daily (Irregular holidays)",
+        book: "OMAKASE / 一休 / ポケコン", bookEn: "OMAKASE / Ikkyu / Pocket Concierge",
+        note: "2023〜2026連続ミシュラン1つ星・食べログ3.68（約400件）。夜36,300円に対し昼14,520円（60% OFF・ハーブ巻き含む17品）と魅力的だが、直近無加重4.0+比率は6/20（30%）。星付きならではの期待値や独自スタイルへの好みの幅が表れたデータ。",
+        noteEn: "Consecutive Michelin 1-Star (2023–2026; Tabelog 3.68) at ¥14,520 lunch (60% off ¥36,300 dinner). Unweighted recent ≥ 4.0 share is 6/20 (30%), reflecting elevated star expectations and distinctive art-gallery style."
       }
     ];
 
-    // Precompute baseline (pre-Bayesian) ranks deterministically
     (function assignOldRanks() {
       const sorted = [...SHOPS].sort((a, b) => {
         const ta = a.A + a.B + a.C + a.D;
@@ -856,7 +1119,66 @@
       sorted.forEach((s, i) => { s.oldRank = i + 1; s.oldTot = s.A + s.B + s.C + s.D; });
     })();
 
-    let state = { eWeight: 40, mode: 'standard', filter: 'all', selectedName: '銀座 鼓空' };
+    const urlLang = new URLSearchParams(window.location.search).get('lang');
+    let state = {
+      lang: urlLang === 'en' ? 'en' : 'ja',
+      eWeight: 40,
+      mode: 'standard',
+      filter: 'all',
+      selectedId: 'kokuu'
+    };
+
+    function t() { return I18N[state.lang]; }
+    function sField(shop, jaKey, enKey) { return state.lang === 'en' ? shop[enKey] : shop[jaKey]; }
+
+    function renderStaticText() {
+      const L = t();
+      document.documentElement.lang = state.lang;
+      document.title = L.pageTitle;
+      document.getElementById('lang-toggle').textContent = L.langBtn;
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.getElementById('theme-toggle').textContent = isDark ? L.themeToLight : L.themeToDark;
+
+      document.getElementById('pill-role').textContent = L.pillRole;
+      document.getElementById('pill-budget').textContent = L.pillBudget;
+      document.getElementById('pill-audit').textContent = L.pillAudit;
+      document.getElementById('hero-title').innerHTML = L.heroTitle;
+      document.getElementById('hero-sub').innerHTML = L.heroSub;
+      document.getElementById('hero-meta').innerHTML = L.heroMeta;
+      document.getElementById('author-note').innerHTML = L.authorNote;
+
+      document.getElementById('kpi1-label').textContent = L.kpi1Label;
+      document.getElementById('kpi1-val').innerHTML = L.kpi1Val;
+      document.getElementById('kpi1-note').textContent = L.kpi1Note;
+      document.getElementById('kpi2-label').textContent = L.kpi2Label;
+      document.getElementById('kpi2-val').textContent = L.kpi2Val;
+      document.getElementById('kpi2-note').textContent = L.kpi2Note;
+      document.getElementById('kpi3-label').textContent = L.kpi3Label;
+      document.getElementById('kpi3-note').textContent = L.kpi3Note;
+      document.getElementById('kpi4-label').textContent = L.kpi4Label;
+      document.getElementById('kpi4-val').textContent = L.kpi4Val;
+      document.getElementById('kpi4-note').textContent = L.kpi4Note;
+
+      document.getElementById('slider-title').innerHTML = L.sliderTitle;
+      document.getElementById('slider-ticks').innerHTML = L.sliderTicks.map(x => `<span>${x}</span>`).join('');
+      document.querySelectorAll('[data-preset]').forEach(btn => {
+        btn.textContent = L.presets[btn.getAttribute('data-preset')];
+      });
+      document.getElementById('filter-label').textContent = L.filterLabel;
+      document.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.textContent = L.filters[btn.getAttribute('data-filter')];
+      });
+
+      document.getElementById('scatter-title').textContent = L.scatterTitle;
+      document.getElementById('scatter-sub').textContent = L.scatterSub;
+      document.getElementById('scatter-legend').innerHTML = L.scatterLegend;
+      document.getElementById('table-title').textContent = L.tableTitle;
+      document.getElementById('table-thead').innerHTML = L.thead;
+      document.getElementById('method-left').innerHTML = L.methodLeft;
+      document.getElementById('method-right').innerHTML = L.methodRight;
+      document.getElementById('cta-banner').innerHTML = L.ctaHtml;
+      document.getElementById('footer-box').innerHTML = L.footerHtml;
+    }
 
     function computeRanked() {
       const wE = state.eWeight / 100;
@@ -901,59 +1223,60 @@
     }
 
     function renderDetail(shop) {
+      const L = t();
       const panel = document.getElementById('detail-panel');
       if (!shop) return;
       const deltaHtml = shop.delta > 0
-        ? `<span class="delta-pill delta-up mono">↑ +${shop.delta}位（事前${shop.oldRank}位）</span>`
+        ? `<span class="delta-pill delta-up mono">${L.deltaUp(shop.delta, shop.oldRank)}</span>`
         : shop.delta < 0
-        ? `<span class="delta-pill delta-flat mono">事前${shop.oldRank}位 → ${shop.finalRank}位</span>`
-        : `<span class="delta-pill delta-flat mono">事前${shop.oldRank}位から変動なし</span>`;
+        ? `<span class="delta-pill delta-flat mono">${L.deltaDown(shop.oldRank, shop.finalRank)}</span>`
+        : `<span class="delta-pill delta-flat mono">${L.deltaFlat(shop.oldRank)}</span>`;
       const smallPill = shop.n < 10
-        ? `<span class="pill pill-muted" style="margin-top:6px;">参考値：観測母数 n = ${shop.n}（縮小推定適用）</span>`
+        ? `<span class="pill pill-muted" style="margin-top:6px;">${L.detailSmall(shop.n)}</span>`
         : '';
       const visitPill = shop.visit === 'pick'
-        ? `<span class="tag-pick" style="margin-left:0;margin-top:6px;padding:3px 9px;font-size:11px;">★ 訪問済・個人イチオシ</span>`
+        ? `<span class="tag-pick" style="margin-left:0;margin-top:6px;padding:3px 9px;font-size:11px;">${L.detailPick}</span>`
         : shop.visit === 'visited'
-        ? `<span class="tag-visit" style="margin-left:0;margin-top:6px;padding:3px 9px;font-size:11px;">✓ 訪問済</span>`
+        ? `<span class="tag-visit" style="margin-left:0;margin-top:6px;padding:3px 9px;font-size:11px;">${L.detailVisited}</span>`
         : shop.visit === 'next'
-        ? `<span class="tag-next" style="margin-left:0;margin-top:6px;padding:3px 9px;font-size:11px;">→ 今回の結果を受けて近日訪問予定</span>`
+        ? `<span class="tag-next" style="margin-left:0;margin-top:6px;padding:3px 9px;font-size:11px;">${L.detailNext}</span>`
         : '';
-      const discText = shop.disc > 0 ? `夜 ${shop.night.toLocaleString()}円〜（${shop.disc}% OFF）` : `昼夜同額（${shop.night.toLocaleString()}円）`;
 
       panel.innerHTML = `
         <div>
           <div class="detail-rank-row">
-            <span class="rank-badge mono">#${shop.finalRank}${shop.isSTier ? ' · 神8' : ''}</span>
+            <span class="rank-badge mono">#${shop.finalRank}${shop.isSTier ? ` · ${L.sTierBadge}` : ''}</span>
             ${deltaHtml}
           </div>
-          <h3 class="detail-title serif">${shop.name}</h3>
-          <p class="detail-sub">${shop.area} ／ ${shop.days} ／ ${shop.book}</p>
+          <h3 class="detail-title serif">${sField(shop, 'name', 'nameEn')}</h3>
+          <p class="detail-sub">${sField(shop, 'area', 'areaEn')} ／ ${sField(shop, 'days', 'daysEn')} ／ ${sField(shop, 'book', 'bookEn')}</p>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">${visitPill}${smallPill}</div>
         </div>
         <div class="stat-pair">
           <div class="stat-tile">
-            <div class="k">探索総合スコア</div>
+            <div class="k">${L.detailScore}</div>
             <div class="v mono" style="color:var(--gold);">${shop.finalScore.toFixed(2)}</div>
           </div>
           <div class="stat-tile">
-            <div class="k">直近 4.0+ 実測</div>
+            <div class="k">${L.detailRaw}</div>
             <div class="v mono">${shop.k}/${shop.n} <span style="font-size:12px;font-weight:500;color:var(--muted);">(${(shop.rawRate*100).toFixed(0)}%)</span></div>
           </div>
         </div>
         <div class="kv-list">
-          <div class="kv"><span style="color:var(--muted);">経験ベイズ事後平均（p̂）</span><strong class="mono">${(shop.bayesRate*100).toFixed(1)}%</strong></div>
-          <div class="kv"><span style="color:var(--muted);">ランチ総額 / 品数</span><strong class="mono">${shop.lunch.toLocaleString()}円 / ${shop.items}</strong></div>
-          <div class="kv"><span style="color:var(--muted);">夜コース対比</span><span class="mono">${discText}</span></div>
-          <div class="kv"><span style="color:var(--muted);">公開評価目安</span><span>${shop.tabelog} ／ ${shop.other}</span></div>
-          <div class="kv"><span style="color:var(--muted);">基礎スコア (A/B/C/D)</span><span class="mono">${shop.A}/${shop.B}/${shop.C}/${shop.D}（計${shop.oldTot}）</span></div>
+          <div class="kv"><span style="color:var(--muted);">${L.detailBayes}</span><strong class="mono">${(shop.bayesRate*100).toFixed(1)}%</strong></div>
+          <div class="kv"><span style="color:var(--muted);">${L.detailLunch}</span><strong class="mono">${L.fmtPrice(shop.lunch)} / ${sField(shop, 'items', 'itemsEn')}</strong></div>
+          <div class="kv"><span style="color:var(--muted);">${L.detailNight}</span><span class="mono">${L.discText(shop.disc, shop.night)}</span></div>
+          <div class="kv"><span style="color:var(--muted);">${L.detailRatings}</span><span>${sField(shop, 'tabelog', 'tabelogEn')} / ${sField(shop, 'other', 'otherEn')}</span></div>
+          <div class="kv"><span style="color:var(--muted);">${L.detailBase}</span><span class="mono">${shop.A}/${shop.B}/${shop.C}/${shop.D} ${L.baseTotal(shop.oldTot)}</span></div>
         </div>
-        <p class="detail-note">${shop.note}</p>
+        <p class="detail-note">${sField(shop, 'note', 'noteEn')}</p>
       `;
     }
 
     function renderScatter(allItems, visibleItems) {
+      const L = t();
       const svg = document.getElementById('scatter');
-      const visibleSet = new Set(visibleItems.map(x => x.name));
+      const visibleSet = new Set(visibleItems.map(x => x.id));
       const W = 660, H = 390, padL = 56, padR = 30, padT = 24, padB = 46;
       const xMin = 32, xMax = 43;
       const yMin = 0.30, yMax = 1.00;
@@ -961,12 +1284,10 @@
       const sy = v => padT + ((yMax - v) / (yMax - yMin)) * (H - padT - padB);
 
       let out = '';
-      // S-Tier sweet spot box
       const qx = sx(34), qy = sy(1.0), qw = sx(43) - qx, qh = sy(0.75) - qy;
       out += `<rect x="${qx}" y="${qy}" width="${qw}" height="${qh}" fill="var(--gold)" fill-opacity="0.09" stroke="var(--gold)" stroke-opacity="0.35" stroke-dasharray="4,4" rx="8" />`;
-      out += `<text x="${qx + qw - 10}" y="${qy + 18}" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--gold)">上位8強（神8）集中ゾーン</text>`;
+      out += `<text x="${qx + qw - 10}" y="${qy + 18}" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--gold)">${L.scatterZone}</text>`;
 
-      // Horizontal grid + p0 line
       [0.35, 0.50, 0.65, 0.80, 0.95].forEach(yv => {
         const y = sy(yv);
         out += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3,3" />`;
@@ -974,63 +1295,46 @@
       });
       const yP0 = sy(P0);
       out += `<line x1="${padL}" y1="${yP0}" x2="${W-padR}" y2="${yP0}" stroke="var(--gold)" stroke-opacity="0.55" stroke-dasharray="6,4" />`;
-      out += `<text x="${padL + 6}" y="${yP0 - 5}" text-anchor="start" font-size="10.5" fill="var(--gold)">プール平均 p₀ = 70.4%</text>`;
+      out += `<text x="${padL + 6}" y="${yP0 - 5}" text-anchor="start" font-size="10.5" fill="var(--gold)">${L.scatterP0}</text>`;
 
-      // Vertical grid
       [33, 35, 37, 39, 41, 43].forEach(xv => {
         const x = sx(xv);
         out += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H-padB}" stroke="var(--border)" stroke-dasharray="3,3" />`;
         out += `<text x="${x}" y="${H - padB + 18}" text-anchor="middle" font-size="11" fill="var(--muted)">${xv}</text>`;
       });
 
-      // Axes
       out += `<line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="var(--muted)" stroke-opacity="0.5" />`;
       out += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H-padB}" stroke="var(--muted)" stroke-opacity="0.5" />`;
-      out += `<text x="${(padL + W - padR)/2}" y="${H - 8}" text-anchor="middle" font-size="11.5" fill="var(--muted)">昼コスパ＋予約現実性スコア（C + D）→</text>`;
-      out += `<text x="15" y="${(padT + H - padB)/2}" text-anchor="middle" font-size="11.5" fill="var(--muted)" transform="rotate(-90 15 ${(padT + H - padB)/2})">経験ベイズ 4.0+ 事後平均 →</text>`;
+      out += `<text x="${(padL + W - padR)/2}" y="${H - 8}" text-anchor="middle" font-size="11.5" fill="var(--muted)">${L.scatterAxisX}</text>`;
+      out += `<text x="15" y="${(padT + H - padB)/2}" text-anchor="middle" font-size="11.5" fill="var(--muted)" transform="rotate(-90 15 ${(padT + H - padB)/2})">${L.scatterAxisY}</text>`;
 
       const offsets = {
-        "鼓空": [10, -8],
-        "桂太": [10, 14],
-        "佑": [10, 4],
-        "和紀": [10, -6],
-        "たか晴": [10, 13],
-        "守": [-10, -6],
-        "野儀": [-10, -8],
-        "いわお": [-10, 14],
-        "いしやま": [10, 3],
-        "かね庄": [10, -8],
-        "もりなり": [-10, 14],
-        "たけなみ": [10, 12],
-        "喜へい": [-10, -6],
-        "おわな": [10, -8],
-        "冨所": [10, 14],
-        "つくし寿司": [10, 4],
-        "しし": [-10, 4],
-        "杉澤": [10, -6],
-        "久いち": [-10, 13],
-        "ひろうみ": [-10, -6],
-        "宇田津": [10, 4]
+        kokuu: [10, -8], keita: [10, 14], yu: [10, 4], kazuki: [10, -6],
+        takaharu: [10, 13], mamoru: [-10, -6], nogi: [-10, -8], iwao: [-10, 14],
+        ishiyama: [10, 3], kanesho: [10, -8], molinari: [-10, 14], takenami: [10, 12],
+        kihei: [-10, -6], owana: [10, -8], tomidokoro: [10, 14], tsukushi: [10, 4],
+        shishi: [-10, 4], sugisawa: [10, -6], hisaichi: [-10, 13], hiroumi: [-10, -6], udatsu: [10, 4]
       };
 
       allItems.forEach(s => {
         const cx = sx(s.accessValue);
         const cy = sy(s.bayesRate);
-        const active = visibleSet.has(s.name);
-        const selected = s.name === state.selectedName;
+        const active = visibleSet.has(s.id);
+        const selected = s.id === state.selectedId;
         const fill = s.n < 10 ? 'var(--small)' : (s.isSTier ? 'var(--gold)' : 'var(--mid)');
         const r = selected ? 9 : (s.isSTier ? 7 : 5.5);
         const op = active ? 0.96 : 0.16;
-        const [dx, dy] = offsets[s.short] || [10, 4];
+        const [dx, dy] = offsets[s.id] || [10, 4];
         const anchor = dx < 0 ? 'end' : 'start';
+        const lbl = sField(s, 'short', 'shortEn');
 
-        out += `<g class="pt" data-name="${s.name}" style="cursor:pointer" opacity="${op}">`;
+        out += `<g class="pt" data-id="${s.id}" style="cursor:pointer" opacity="${op}">`;
         if (selected) {
           out += `<circle cx="${cx}" cy="${cy}" r="${r + 4.5}" fill="none" stroke="var(--gold)" stroke-width="2" />`;
         }
         out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="var(--bg)" stroke-width="1.6" />`;
         if (active) {
-          out += `<text x="${cx + dx}" y="${cy + dy}" text-anchor="${anchor}" font-size="11.5" font-weight="${s.isSTier || selected ? '700' : '500'}" fill="var(--fg)">${s.short}</text>`;
+          out += `<text x="${cx + dx}" y="${cy + dy}" text-anchor="${anchor}" font-size="11.2" font-weight="${s.isSTier || selected ? '700' : '500'}" fill="var(--fg)">${lbl}</text>`;
         }
         out += `</g>`;
       });
@@ -1038,17 +1342,18 @@
       svg.innerHTML = out;
       svg.querySelectorAll('.pt').forEach(el => {
         el.addEventListener('click', () => {
-          state.selectedName = el.getAttribute('data-name');
+          state.selectedId = el.getAttribute('data-id');
           renderAll();
         });
       });
     }
 
     function renderTable(visibleItems) {
+      const L = t();
       const tbody = document.getElementById('ranking-tbody');
-      document.getElementById('row-count').textContent = `${visibleItems.length} 店舗表示中`;
+      document.getElementById('row-count').textContent = L.rowCount(visibleItems.length);
       tbody.innerHTML = visibleItems.map(s => {
-        const selected = s.name === state.selectedName ? 'selected' : '';
+        const selected = s.id === state.selectedId ? 'selected' : '';
         const deltaText = s.delta > 0
           ? `<span class="mono" style="color:var(--ok);font-weight:700;">↑+${s.delta}</span>`
           : s.delta < 0
@@ -1056,21 +1361,20 @@
           : `<span class="mono" style="color:var(--muted);">±0</span>`;
         const barW = Math.round(s.bayesRate * 100);
         const barColor = s.bayesRate >= 0.85 ? 'var(--ok)' : (s.bayesRate >= 0.72 ? 'var(--gold)' : (s.bayesRate >= 0.55 ? 'var(--mid)' : 'var(--small)'));
-        const discLine = s.disc > 0 ? `夜比 ${s.disc}% OFF` : `昼夜同額`;
         const visitTag = s.visit === 'pick'
-          ? '<span class="tag-pick">訪問済・イチオシ</span>'
+          ? `<span class="tag-pick">${L.tagPick}</span>`
           : s.visit === 'visited'
-          ? '<span class="tag-visit">訪問済</span>'
+          ? `<span class="tag-visit">${L.tagVisited}</span>`
           : s.visit === 'next'
-          ? '<span class="tag-next">近日訪問予定</span>'
+          ? `<span class="tag-next">${L.tagNext}</span>`
           : '';
         return `
-          <tr class="${selected}" data-name="${s.name}">
-            <td class="mono" style="font-weight:800;">#${s.finalRank}${s.isSTier ? '<span class="s-badge">神8</span>' : ''}</td>
-            <td>${deltaText} <span class="mono" style="color:var(--muted);font-size:11px;">(事前${s.oldRank})</span></td>
+          <tr class="${selected}" data-id="${s.id}">
+            <td class="mono" style="font-weight:800;">#${s.finalRank}${s.isSTier ? `<span class="s-badge">${L.sTierBadge}</span>` : ''}</td>
+            <td>${deltaText} <span class="mono" style="color:var(--muted);font-size:11px;">${L.prePrefix(s.oldRank)}</span></td>
             <td>
-              <div style="font-weight:700;">${s.name}${visitTag}${s.is14 ? '<span class="tag-14">14品枠</span>' : ''}${s.n < 10 ? `<span class="tag-14">n=${s.n}</span>` : ''}</div>
-              <div style="font-size:11.5px;color:var(--muted);">${s.area}</div>
+              <div style="font-weight:700;">${sField(s, 'name', 'nameEn')}${visitTag}${s.is14 ? `<span class="tag-14">${L.tag14}</span>` : ''}${s.n < 10 ? `<span class="tag-14">n=${s.n}</span>` : ''}</div>
+              <div style="font-size:11.5px;color:var(--muted);">${sField(s, 'area', 'areaEn')}</div>
             </td>
             <td class="mono" style="text-align:right;font-weight:800;color:${s.isSTier ? 'var(--gold)' : 'var(--fg)'};">${s.finalScore.toFixed(2)}</td>
             <td>
@@ -1081,37 +1385,39 @@
               </div>
             </td>
             <td>
-              <div class="mono">${s.lunch.toLocaleString()}円 / ${s.items}</div>
-              <div style="font-size:11.5px;color:var(--muted);">${discLine}</div>
+              <div class="mono">${L.fmtPrice(s.lunch)} / ${sField(s, 'items', 'itemsEn')}</div>
+              <div style="font-size:11.5px;color:var(--muted);">${L.discShort(s.disc)}</div>
             </td>
             <td>
-              <div>${s.tabelog}</div>
-              <div style="font-size:11.5px;color:var(--muted);">${s.other}</div>
+              <div>${sField(s, 'tabelog', 'tabelogEn')}</div>
+              <div style="font-size:11.5px;color:var(--muted);">${sField(s, 'other', 'otherEn')}</div>
             </td>
             <td>
-              <div>${s.days}</div>
-              <div style="font-size:11.5px;color:var(--muted);">${s.book}</div>
+              <div>${sField(s, 'days', 'daysEn')}</div>
+              <div style="font-size:11.5px;color:var(--muted);">${sField(s, 'book', 'bookEn')}</div>
             </td>
           </tr>
         `;
       }).join('');
       tbody.querySelectorAll('tr').forEach(tr => {
         tr.addEventListener('click', () => {
-          state.selectedName = tr.getAttribute('data-name');
+          state.selectedId = tr.getAttribute('data-id');
           renderAll();
         });
       });
     }
 
     function renderAll() {
+      const L = t();
+      renderStaticText();
       const ranked = computeRanked();
       const visible = applyFilter(ranked);
       if (ranked.length >= 9) {
         document.getElementById('kpi-cliff').textContent = `+${(ranked[7].finalScore - ranked[8].finalScore).toFixed(2)} pt`;
       }
-      const modeTag = state.mode === 'booking' ? '［予約重視］' : state.mode === 'value' ? '［コスパ重視］' : '';
-      document.getElementById('weight-label').textContent = `直近4.0+ ${state.eWeight}% ／ 基礎スコア ${100 - state.eWeight}% ${modeTag}`;
-      const sel = ranked.find(s => s.name === state.selectedName) || ranked[0];
+      const modeTag = state.mode === 'booking' ? L.modeBooking : state.mode === 'value' ? L.modeValue : '';
+      document.getElementById('weight-label').textContent = L.weightLabel(state.eWeight, modeTag);
+      const sel = ranked.find(s => s.id === state.selectedId) || ranked[0];
       renderDetail(sel);
       renderScatter(ranked, visible);
       renderTable(visible);
@@ -1154,7 +1460,11 @@
       const root = document.documentElement;
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
-      document.getElementById('theme-toggle').textContent = next === 'dark' ? '☀ ライト表示に切替' : '☾ ダーク表示に切替';
+      renderAll();
+    });
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      state.lang = state.lang === 'ja' ? 'en' : 'ja';
+      renderAll();
     });
 
     renderAll();

@@ -358,6 +358,53 @@
       color: var(--muted);
       font-size: 10px;
     }
+    .tag-visit {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(124, 197, 156, 0.16);
+      border: 1px solid rgba(124, 197, 156, 0.35);
+      color: var(--ok);
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .tag-pick {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--vermilion-soft);
+      border: 1px solid rgba(172, 52, 36, 0.45);
+      color: #F08A7B;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    [data-theme="light"] .tag-pick { color: var(--vermilion); }
+    .tag-next {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .author-note {
+      margin-bottom: 18px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--gold-border);
+      background: linear-gradient(90deg, var(--vermilion-soft), var(--gold-dim) 45%, transparent), var(--bg-elev);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
     .bar-wrap { display: flex; align-items: center; gap: 7px; }
     .bar-bg { width: 64px; height: 7px; border-radius: 999px; background: var(--bg-soft); overflow: hidden; }
     .bar-fg { height: 100%; border-radius: 999px; }
@@ -438,6 +485,14 @@
         <span>企画・制作：<strong><a href="https://www.instagram.com/hiro__log/" target="_blank" rel="noopener">@hiro__log</a></strong></span>
       </div>
     </header>
+
+    <!-- Personal Foodie Note -->
+    <section class="author-note">
+      <div>
+        <strong class="serif" style="color:var(--gold);margin-right:8px;">🍣 実際の鮨好きとしての実食メモ（@hiro__log）</strong>
+        <span>神 8 のうち <strong>銀座 鼓空・鮨 桂太・鮨 和紀・鮨 野儀</strong> は訪問済み。データ順位とは別に、実食ベースの個人的なイチオシは <strong>鮨 野儀</strong> です。そして今回の分析結果を受けて、近日 <strong>銀座 鮨 守</strong> にも訪問予定（実食レポは Instagram にて公開予定）！</span>
+      </div>
+    </section>
 
     <!-- KPI Cards -->
     <section class="kpi-grid">
@@ -600,7 +655,7 @@
 
     const SHOPS = [
       {
-        name: "銀座 鼓空", short: "鼓空", area: "銀座1丁目",
+        name: "銀座 鼓空", short: "鼓空", area: "銀座1丁目", visit: "visited",
         A: 24, B: 23, C: 22, D: 12, k: 20, n: 20,
         lunch: 13200, night: 36300, items: "14品", is14: true,
         weekday: true, weekend: true,
@@ -609,7 +664,7 @@
         note: "2026年1月開業・檜7席カウンター。直近20/20（100%）が4.0以上という際立った観測結果。食べログ総合点（3.1〜3.5台）との差が大きく、夜36,300円に対し昼13,200円（サなし・64% OFF）という構成も光る。"
       },
       {
-        name: "鮨 桂太", short: "桂太", area: "築地",
+        name: "鮨 桂太", short: "桂太", area: "築地", visit: "visited",
         A: 30, B: 14, C: 24, D: 12, k: 20, n: 20,
         lunch: 14000, night: 26000, items: "16〜18品", is14: false,
         weekday: true, weekend: true,
@@ -618,7 +673,7 @@
         note: "連続ミシュラン1つ星 × 直近20/20（100%）。14,000円・サービス料なしで16〜18品という王道の完成度。水・土限定ゆえ枠は限られるが、データ上も揺るぎない上位常連。"
       },
       {
-        name: "鮨 和紀", short: "和紀", area: "西麻布",
+        name: "鮨 和紀", short: "和紀", area: "西麻布", visit: "visited",
         A: 25, B: 22, C: 24, D: 14, k: 18, n: 20,
         lunch: 8800, night: 35000, items: "14〜16品", is14: true,
         weekday: true, weekend: true,
@@ -627,22 +682,22 @@
         note: "銀座鮨青木出身、看板なしの地下隠れ家。夜35,000円に対して昼8,800円（75% OFF・一休経由でランチ枠確認済）で直近18/20（90%）という、価格優位性と満足度の両立が突出したデータ結果。"
       },
       {
-        name: "銀座 鮨 守", short: "守", area: "銀座7丁目",
+        name: "銀座 鮨 守", short: "守", area: "銀座7丁目", visit: "next",
         A: 26, B: 22, C: 22, D: 17, k: 12, n: 14,
         lunch: 13200, night: 33000, items: "約16品", is14: false,
         weekday: true, weekend: true,
         tabelog: "食べログ 3.53", other: "マップ 4.9(200+)",
         days: "火〜日（月曜休）", book: "TableCheck / 一休",
-        note: "かねさか・すし家11年修業。採点母数14件のうち12件（85.7%）が4.0以上、マップ評価4.9。日曜ランチにも対応しており、実力と行きやすさのバランスが際立つ。"
+        note: "かねさか・すし家11年修業。採点母数14件のうち12件（85.7%）が4.0以上、マップ評価4.9。日曜ランチにも対応しており、実力と行きやすさのバランスが際立つ。今回の分析結果を受けて近日訪問予定！"
       },
       {
-        name: "鮨 野儀", short: "野儀", area: "八丁堀・新富町",
+        name: "鮨 野儀", short: "野儀", area: "八丁堀・新富町", visit: "pick",
         A: 26, B: 23, C: 23, D: 17, k: 16, n: 20,
         lunch: 12000, night: 33000, items: "約15品", is14: false,
         weekday: true, weekend: true,
         tabelog: "食べログ 3.54(66)", other: "マップ 4.8(45)",
         days: "月〜土（日祝休）", book: "TableCheck / 一休 / OMAKASE JE",
-        note: "分とく山11年 → すし通二代目、2025年3月開業。夜33,000円に対し昼12,000円（サなし・64% OFF）で直近16/20（80%）。和食つまみ＋握りの構成と予約の現実性は事前スコア1位。"
+        note: "分とく山11年 → すし通二代目、2025年3月開業。夜33,000円に対し昼12,000円（サなし・64% OFF）で直近16/20（80%）。和食つまみ＋握りの構成と予約の現実性は事前スコア1位。神8のうち4店訪問済みの中で、実際の鮨好きとしての個人イチオシ。"
       },
       {
         name: "神田錦町 鮨 たか晴", short: "たか晴", area: "竹橋・神田",
@@ -856,6 +911,13 @@
       const smallPill = shop.n < 10
         ? `<span class="pill pill-muted" style="margin-top:6px;">参考値：観測母数 n = ${shop.n}（縮小推定適用）</span>`
         : '';
+      const visitPill = shop.visit === 'pick'
+        ? `<span class="tag-pick" style="margin-left:0;margin-top:6px;padding:3px 9px;font-size:11px;">★ 訪問済・個人イチオシ</span>`
+        : shop.visit === 'visited'
+        ? `<span class="tag-visit" style="margin-left:0;margin-top:6px;padding:3px 9px;font-size:11px;">✓ 訪問済</span>`
+        : shop.visit === 'next'
+        ? `<span class="tag-next" style="margin-left:0;margin-top:6px;padding:3px 9px;font-size:11px;">→ 今回の結果を受けて近日訪問予定</span>`
+        : '';
       const discText = shop.disc > 0 ? `夜 ${shop.night.toLocaleString()}円〜（${shop.disc}% OFF）` : `昼夜同額（${shop.night.toLocaleString()}円）`;
 
       panel.innerHTML = `
@@ -866,7 +928,7 @@
           </div>
           <h3 class="detail-title serif">${shop.name}</h3>
           <p class="detail-sub">${shop.area} ／ ${shop.days} ／ ${shop.book}</p>
-          ${smallPill}
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">${visitPill}${smallPill}</div>
         </div>
         <div class="stat-pair">
           <div class="stat-tile">
@@ -995,12 +1057,19 @@
         const barW = Math.round(s.bayesRate * 100);
         const barColor = s.bayesRate >= 0.85 ? 'var(--ok)' : (s.bayesRate >= 0.72 ? 'var(--gold)' : (s.bayesRate >= 0.55 ? 'var(--mid)' : 'var(--small)'));
         const discLine = s.disc > 0 ? `夜比 ${s.disc}% OFF` : `昼夜同額`;
+        const visitTag = s.visit === 'pick'
+          ? '<span class="tag-pick">訪問済・イチオシ</span>'
+          : s.visit === 'visited'
+          ? '<span class="tag-visit">訪問済</span>'
+          : s.visit === 'next'
+          ? '<span class="tag-next">近日訪問予定</span>'
+          : '';
         return `
           <tr class="${selected}" data-name="${s.name}">
             <td class="mono" style="font-weight:800;">#${s.finalRank}${s.isSTier ? '<span class="s-badge">神8</span>' : ''}</td>
             <td>${deltaText} <span class="mono" style="color:var(--muted);font-size:11px;">(事前${s.oldRank})</span></td>
             <td>
-              <div style="font-weight:700;">${s.name}${s.is14 ? '<span class="tag-14">14品枠</span>' : ''}${s.n < 10 ? `<span class="tag-14">n=${s.n}</span>` : ''}</div>
+              <div style="font-weight:700;">${s.name}${visitTag}${s.is14 ? '<span class="tag-14">14品枠</span>' : ''}${s.n < 10 ? `<span class="tag-14">n=${s.n}</span>` : ''}</div>
               <div style="font-size:11.5px;color:var(--muted);">${s.area}</div>
             </td>
             <td class="mono" style="text-align:right;font-weight:800;color:${s.isSTier ? 'var(--gold)' : 'var(--fg)'};">${s.finalScore.toFixed(2)}</td>

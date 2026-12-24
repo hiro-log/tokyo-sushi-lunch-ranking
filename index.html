@@ -46,6 +46,10 @@
       --shadow: 0 10px 28px rgba(28, 22, 19, 0.08);
     }
     * { box-sizing: border-box; }
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
     body {
       margin: 0;
       background: var(--bg);
@@ -59,7 +63,7 @@
     .mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
     a { color: var(--gold); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 16px 64px; }
+    .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 24px 16px 64px; }
 
     /* Hero */
     .hero {
@@ -192,6 +196,8 @@
       border-radius: 14px;
       padding: 16px;
       box-shadow: var(--shadow);
+      min-width: 0;
+      max-width: 100%;
     }
     .kpi-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
     .kpi-val { font-size: 20px; font-weight: 700; line-height: 1.25; }
@@ -208,7 +214,7 @@
       align-items: center;
       justify-content: space-between;
     }
-    .slider-box { flex: 1 1 320px; min-width: 240px; }
+    .slider-box { flex: 1 1 300px; min-width: 0; width: 100%; }
     .slider-head {
       display: flex;
       flex-wrap: wrap;
@@ -225,7 +231,8 @@
     .slider-ticks {
       display: flex;
       justify-content: space-between;
-      font-size: 11px;
+      gap: 4px;
+      font-size: 10.5px;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -282,7 +289,8 @@
       gap: 14px;
       margin-bottom: 18px;
     }
-    @media (max-width: 960px) { .split { grid-template-columns: 1fr; } }
+    .split > *, .kpi-grid > *, .method-grid > * { min-width: 0; max-width: 100%; }
+    @media (max-width: 960px) { .split { grid-template-columns: minmax(0, 1fr); } }
     .section-head {
       display: flex;
       flex-wrap: wrap;
@@ -295,11 +303,11 @@
     .section-head p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
     .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.5px; color: var(--muted); }
     .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 4px; vertical-align: middle; }
-    .svg-wrap { width: 100%; overflow-x: auto; }
-    svg#scatter { width: 100%; min-width: 500px; height: auto; display: block; user-select: none; }
+    .svg-wrap { width: 100%; max-width: 100%; overflow: visible; }
+    svg#scatter { width: 100%; max-width: 100%; height: auto; display: block; user-select: none; }
 
     /* Detail card */
-    .detail-box { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .detail-box { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; overflow-wrap: anywhere; }
     .detail-rank-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
     .rank-badge {
       display: inline-flex;
@@ -321,18 +329,20 @@
     .delta-up { background: rgba(124, 197, 156, 0.16); color: var(--ok); }
     .delta-flat { background: var(--bg-soft); color: var(--muted); }
     .detail-title { margin: 6px 0 2px; font-size: 19px; line-height: 1.3; }
-    .detail-sub { margin: 0; font-size: 12px; color: var(--muted); }
-    .stat-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .detail-sub { margin: 0; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+    .stat-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .stat-tile {
       background: var(--bg-soft);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
+      min-width: 0;
     }
     .stat-tile .k { font-size: 11px; color: var(--muted); }
     .stat-tile .v { font-size: 18px; font-weight: 700; margin-top: 2px; }
     .kv-list { display: grid; gap: 6px; font-size: 12.5px; }
-    .kv { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+    .kv { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; border-bottom: 1px dashed var(--border); padding-bottom: 5px; }
+    .kv > :last-child { margin-left: auto; text-align: right; }
     .kv:last-child { border-bottom: none; }
     .detail-note {
       margin: 0;
@@ -343,7 +353,7 @@
     }
 
     /* Table */
-    .table-card { padding: 0; overflow: hidden; margin-bottom: 18px; }
+    .table-card { padding: 0; overflow: hidden; margin-bottom: 18px; width: 100%; max-width: 100%; }
     .table-head {
       padding: 14px 16px;
       border-bottom: 1px solid var(--border);
@@ -354,8 +364,62 @@
       gap: 8px;
     }
     .table-head h2 { margin: 0; font-size: 15.5px; }
-    .table-scroll { overflow-x: auto; }
+    .table-head-right {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .scroll-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: var(--gold-dim);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .table-scroll-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+    }
+    .table-scroll-wrap::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 34px;
+      pointer-events: none;
+      background: linear-gradient(to left, var(--bg-elev), transparent);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .table-scroll-wrap.has-more::after { opacity: 1; }
+    .table-scroll {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold-border) transparent;
+    }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    thead th:first-child,
+    tbody td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+    }
+    thead th:first-child { background: var(--bg-soft); z-index: 3; }
+    tbody td:first-child { background: var(--bg-elev); box-shadow: 4px 0 8px -6px rgba(0, 0, 0, 0.25); }
+    tbody tr:hover td:first-child { background: var(--bg-soft); }
+    tbody tr.selected td:first-child { background: color-mix(in srgb, var(--gold) 15%, var(--bg-elev)); }
     thead th {
       text-align: left;
       padding: 10px 12px;
@@ -481,6 +545,27 @@
       padding-top: 16px;
       border-top: 1px solid var(--border);
     }
+
+    /* Mobile refinements */
+    @media (max-width: 640px) {
+      .wrap { padding: 14px 12px 48px; }
+      .hero { padding: 18px 14px 16px; border-radius: 14px; }
+      .author-note { padding: 12px 14px; font-size: 12.5px; }
+      .card { padding: 14px; }
+      .table-card { padding: 0; }
+      .table-head { padding: 12px 14px; }
+      .hero h1 { font-size: 20px; }
+      .hero-sub { font-size: 12.5px; }
+      .kpi-grid { gap: 10px; }
+      .kpi-val { font-size: 18px; }
+      .stat-tile { padding: 9px 10px; }
+      .stat-tile .v { font-size: 16px; }
+      .formula { font-size: 11.5px; padding: 9px 10px; max-width: 100%; }
+      .cta-banner { padding: 14px; }
+      .cta-btn { width: 100%; justify-content: center; }
+      table { font-size: 12px; }
+      thead th, tbody td { padding: 9px 10px; }
+    }
   </style>
 </head>
 <body>
@@ -572,7 +657,7 @@
           <div class="legend" id="scatter-legend"></div>
         </div>
         <div class="svg-wrap">
-          <svg id="scatter" viewBox="0 0 660 390" role="img" aria-label="Tokyo Sushi Lunch Top 20 Position Map"></svg>
+          <svg id="scatter" viewBox="0 0 560 400" role="img" aria-label="Tokyo Sushi Lunch Top 20 Position Map"></svg>
         </div>
       </div>
 
@@ -583,13 +668,18 @@
     <section class="card table-card">
       <div class="table-head">
         <h2 class="serif" id="table-title"></h2>
-        <span id="row-count" class="mono" style="font-size:12px;color:var(--muted);"></span>
+        <div class="table-head-right">
+          <span id="table-scroll-hint" class="scroll-hint"></span>
+          <span id="row-count" class="mono" style="font-size:12px;color:var(--muted);"></span>
+        </div>
       </div>
-      <div class="table-scroll">
-        <table>
-          <thead id="table-thead"></thead>
-          <tbody id="ranking-tbody"></tbody>
-        </table>
+      <div class="table-scroll-wrap" id="table-scroll-wrap">
+        <div class="table-scroll" id="table-scroll">
+          <table>
+            <thead id="table-thead"></thead>
+            <tbody id="ranking-tbody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -634,7 +724,7 @@
         kpi4Val: "鮨 和紀（8,800円）",
         kpi4Note: "夜 35,000 円に対し 75% OFF・直近 18/20（90%）",
         sliderTitle: "<strong>感度分析：</strong>直近 4.0+ 事後平均（経験ベイズ）の配点ウェイト",
-        sliderTicks: ["0%（基礎スコアのみ）", "30%（バランス）", "40%（標準設定）", "60%（直近比率重視）"],
+        sliderTicks: ["0%（基礎のみ）", "30%", "40%（標準）", "60%（直近重視）"],
         weightLabel: (w, modeTag) => `直近4.0+ ${w}% ／ 基礎スコア ${100 - w}% ${modeTag}`,
         modeBooking: "［予約重視］",
         modeValue: "［コスパ重視］",
@@ -649,6 +739,7 @@
         scatterAxisX: "昼コスパ＋予約現実性スコア（C + D）→",
         scatterAxisY: "経験ベイズ 4.0+ 事後平均 →",
         tableTitle: "探索スコア一覧（行タップで上の詳細カードへ反映）",
+        scrollHint: "↔ 横にスクロールできます",
         rowCount: n => `${n} 店舗表示中`,
         thead: `<tr><th>順位</th><th>事前順位比</th><th>店名・エリア</th><th style="text-align:right;">総合スコア</th><th>直近 4.0+ 実測（縮小推定後）</th><th>ランチ総額 / 品数（夜比）</th><th>公開評価目安</th><th>ランチ曜日・主な予約窓口</th></tr>`,
         sTierBadge: "神8",
@@ -734,7 +825,7 @@
         kpi4Val: "Sushi Kazuki (¥8,800)",
         kpi4Note: "75% off ¥35,000 dinner · 18/20 (90%) recent",
         sliderTitle: "<strong>Sensitivity Analysis:</strong> Weight on Empirical Bayes 4.0+ Posterior",
-        sliderTicks: ["0% (Baseline Only)", "30% (Balanced)", "40% (Default)", "60% (Momentum Heavy)"],
+        sliderTicks: ["0% (Base)", "30%", "40% (Default)", "60% (Recent)"],
         weightLabel: (w, modeTag) => `Recent 4.0+ ${w}% / Baseline ${100 - w}% ${modeTag}`,
         modeBooking: "[Booking Focus]",
         modeValue: "[Value Focus]",
@@ -749,6 +840,7 @@
         scatterAxisX: "Lunch Value + Booking Ease Score (C + D) →",
         scatterAxisY: "Empirical Bayes 4.0+ Posterior →",
         tableTitle: "Exploratory Ranking Table (click any row to inspect)",
+        scrollHint: "↔ Scroll horizontally",
         rowCount: n => `Showing ${n} spots`,
         thead: `<tr><th>Rank</th><th>vs. Pre-Rank</th><th>Restaurant &amp; Area</th><th style="text-align:right;">Score</th><th>Recent ≥ 4.0 (Shrunk)</th><th>Lunch Price / Courses (vs. Dinner)</th><th>Public Ratings</th><th>Lunch Days &amp; Booking</th></tr>`,
         sTierBadge: "TOP8",
@@ -1159,6 +1251,7 @@
       document.getElementById('scatter-sub').textContent = L.scatterSub;
       document.getElementById('scatter-legend').innerHTML = L.scatterLegend;
       document.getElementById('table-title').textContent = L.tableTitle;
+      document.getElementById('table-scroll-hint').textContent = L.scrollHint;
       document.getElementById('table-thead').innerHTML = L.thead;
       document.getElementById('method-left').innerHTML = L.methodLeft;
       document.getElementById('method-right').innerHTML = L.methodRight;
@@ -1263,43 +1356,43 @@
       const L = t();
       const svg = document.getElementById('scatter');
       const visibleSet = new Set(visibleItems.map(x => x.id));
-      const W = 660, H = 390, padL = 56, padR = 30, padT = 24, padB = 46;
-      const xMin = 32, xMax = 43;
+      const W = 560, H = 400, padL = 50, padR = 20, padT = 24, padB = 46;
+      const xMin = 31.2, xMax = 42.4;
       const yMin = 0.30, yMax = 1.00;
       const sx = v => padL + ((v - xMin) / (xMax - xMin)) * (W - padL - padR);
       const sy = v => padT + ((yMax - v) / (yMax - yMin)) * (H - padT - padB);
 
       let out = '';
-      const qx = sx(34), qy = sy(1.0), qw = sx(43) - qx, qh = sy(0.75) - qy;
+      const qx = sx(33.4), qy = sy(0.995), qw = sx(42.0) - qx, qh = sy(0.75) - qy;
       out += `<rect x="${qx}" y="${qy}" width="${qw}" height="${qh}" fill="var(--gold)" fill-opacity="0.09" stroke="var(--gold)" stroke-opacity="0.35" stroke-dasharray="4,4" rx="8" />`;
-      out += `<text x="${qx + qw - 10}" y="${qy + 18}" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--gold)">${L.scatterZone}</text>`;
+      out += `<text x="${qx + qw - 8}" y="${qy + 18}" text-anchor="end" font-size="12" font-weight="700" fill="var(--gold)">${L.scatterZone}</text>`;
 
       [0.35, 0.50, 0.65, 0.80, 0.95].forEach(yv => {
         const y = sy(yv);
         out += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3,3" />`;
-        out += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${Math.round(yv*100)}%</text>`;
+        out += `<text x="${padL - 7}" y="${y + 4}" text-anchor="end" font-size="11.5" fill="var(--muted)">${Math.round(yv*100)}%</text>`;
       });
       const yP0 = sy(P0);
       out += `<line x1="${padL}" y1="${yP0}" x2="${W-padR}" y2="${yP0}" stroke="var(--gold)" stroke-opacity="0.55" stroke-dasharray="6,4" />`;
-      out += `<text x="${padL + 6}" y="${yP0 - 5}" text-anchor="start" font-size="10.5" fill="var(--gold)">${L.scatterP0}</text>`;
+      out += `<text x="${padL + 6}" y="${yP0 - 5}" text-anchor="start" font-size="11.5" fill="var(--gold)">${L.scatterP0}</text>`;
 
-      [33, 35, 37, 39, 41, 43].forEach(xv => {
+      [32, 34, 36, 38, 40, 42].forEach(xv => {
         const x = sx(xv);
         out += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H-padB}" stroke="var(--border)" stroke-dasharray="3,3" />`;
-        out += `<text x="${x}" y="${H - padB + 18}" text-anchor="middle" font-size="11" fill="var(--muted)">${xv}</text>`;
+        out += `<text x="${x}" y="${H - padB + 18}" text-anchor="middle" font-size="11.5" fill="var(--muted)">${xv}</text>`;
       });
 
       out += `<line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="var(--muted)" stroke-opacity="0.5" />`;
       out += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H-padB}" stroke="var(--muted)" stroke-opacity="0.5" />`;
-      out += `<text x="${(padL + W - padR)/2}" y="${H - 8}" text-anchor="middle" font-size="11.5" fill="var(--muted)">${L.scatterAxisX}</text>`;
-      out += `<text x="15" y="${(padT + H - padB)/2}" text-anchor="middle" font-size="11.5" fill="var(--muted)" transform="rotate(-90 15 ${(padT + H - padB)/2})">${L.scatterAxisY}</text>`;
+      out += `<text x="${(padL + W - padR)/2}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--muted)">${L.scatterAxisX}</text>`;
+      out += `<text x="14" y="${(padT + H - padB)/2}" text-anchor="middle" font-size="12" fill="var(--muted)" transform="rotate(-90 14 ${(padT + H - padB)/2})">${L.scatterAxisY}</text>`;
 
       const offsets = {
-        kokuu: [10, -8], keita: [10, 14], yu: [10, 4], kazuki: [10, -6],
-        takaharu: [10, 13], mamoru: [-10, -6], nogi: [-10, -8], iwao: [-10, 14],
+        kokuu: [10, -7], keita: [10, 14], yu: [10, 4], kazuki: [10, -6],
+        takaharu: [10, 14], mamoru: [-10, -6], nogi: [-10, -8], iwao: [-10, 16],
         ishiyama: [10, 3], kanesho: [10, -8], molinari: [-10, 14], takenami: [10, 12],
-        kihei: [-10, -6], owana: [10, -8], tomidokoro: [10, 14], tsukushi: [10, 4],
-        shishi: [-10, 4], sugisawa: [10, -6], hisaichi: [-10, 13], hiroumi: [-10, -6]
+        kihei: [-10, -6], owana: [10, -8], tomidokoro: [10, 15], tsukushi: [10, 4],
+        shishi: [10, 4], sugisawa: [10, -6], hisaichi: [-10, 14], hiroumi: [-10, -6]
       };
 
       allItems.forEach(s => {
@@ -1308,7 +1401,7 @@
         const active = visibleSet.has(s.id);
         const selected = s.id === state.selectedId;
         const fill = s.n < 10 ? 'var(--small)' : (s.isSTier ? 'var(--gold)' : 'var(--mid)');
-        const r = selected ? 9 : (s.isSTier ? 7 : 5.5);
+        const r = selected ? 9.5 : (s.isSTier ? 7.2 : 5.8);
         const op = active ? 0.96 : 0.16;
         const [dx, dy] = offsets[s.id] || [10, 4];
         const anchor = dx < 0 ? 'end' : 'start';
@@ -1320,7 +1413,7 @@
         }
         out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="var(--bg)" stroke-width="1.6" />`;
         if (active) {
-          out += `<text x="${cx + dx}" y="${cy + dy}" text-anchor="${anchor}" font-size="11.2" font-weight="${s.isSTier || selected ? '700' : '500'}" fill="var(--fg)">${lbl}</text>`;
+          out += `<text x="${cx + dx}" y="${cy + dy}" text-anchor="${anchor}" font-size="12.5" font-weight="${s.isSTier || selected ? '700' : '500'}" fill="var(--fg)">${lbl}</text>`;
         }
         out += `</g>`;
       });
@@ -1407,7 +1500,22 @@
       renderDetail(sel);
       renderScatter(ranked, visible);
       renderTable(visible);
+      requestAnimationFrame(updateTableScrollCue);
     }
+
+    function updateTableScrollCue() {
+      const scroller = document.getElementById('table-scroll');
+      const wrap = document.getElementById('table-scroll-wrap');
+      const hint = document.getElementById('table-scroll-hint');
+      if (!scroller || !wrap || !hint) return;
+      const overflow = scroller.scrollWidth > scroller.clientWidth + 4;
+      const atEnd = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 4;
+      hint.style.display = overflow ? 'inline-flex' : 'none';
+      wrap.classList.toggle('has-more', overflow && !atEnd);
+    }
+
+    document.getElementById('table-scroll').addEventListener('scroll', updateTableScrollCue, { passive: true });
+    window.addEventListener('resize', updateTableScrollCue);
 
     document.getElementById('weight-slider').addEventListener('input', e => {
       state.eWeight = Number(e.target.value);

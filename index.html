@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>都内鮨ランチ AI×経験ベイズ探索ダッシュボード｜@hiro__log</title>
-  <meta name="description" content="グルメ好きのGAFA勤務データ分析担当が、都内220店舗超から厳選した現役ランチ21店（0.8〜1.5万円・14品前後以上）を直近レビュー385件×経験ベイズ縮小推定で可視化したインタラクティブ・ダッシュボード。" />
-  <meta property="og:title" content="Tokyo Counter Sushi Lunch · Empirical Bayes Dashboard | @hiro__log" />
+  <title>グルメ好きのデータ分析担当@GAFA｜都内カウンター鮨ランチ 探索ダッシュボード</title>
+  <meta name="description" content="グルメ好きのデータ分析担当@GAFAが、都内220店舗超から厳選した現役ランチ21店（0.8〜1.5万円・14品前後以上）をGoogleマップ×食べログ直近レビュー385件の経験ベイズ縮小推定で可視化したインタラクティブ・ダッシュボード。" />
+  <meta property="og:title" content="グルメ好きのデータ分析担当@GAFA｜都内カウンター鮨ランチ 探索ダッシュボード" />
   <meta property="og:description" content="220+ Tokyo sushi spots screened → 21 verified active lunch counters (¥8k–¥15k) analyzed via Beta-Binomial Empirical Bayes shrinkage across 385 recent reviews." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
@@ -611,14 +611,14 @@
 
     const I18N = {
       ja: {
-        pageTitle: "都内鮨ランチ AI×経験ベイズ探索ダッシュボード｜@hiro__log",
+        pageTitle: "グルメ好きのデータ分析担当@GAFA｜都内カウンター鮨ランチ 探索ダッシュボード",
         langBtn: "🌐 English",
         themeToLight: "☀ ライト表示に切替",
         themeToDark: "☾ ダーク表示に切替",
-        pillRole: "GAFA勤務・データ分析担当の休日企画",
+        pillRole: "週末データ分析企画｜@hiro__log",
         pillBudget: "0.8〜1.5万円 × 14品前後以上",
         pillAudit: "2026年12月 現役ランチ監査済",
-        heroTitle: "グルメ好きのデータ分析担当が本気で選んだ<br />都内カウンター鮨ランチ 探索ダッシュボード",
+        heroTitle: "グルメ好きのデータ分析担当@GAFA<br />都内カウンター鮨ランチ 探索ダッシュボード",
         heroSub: "都内 220 店舗超を 5 エリア並列でスクリーニングし、2026 年現在ランチ現役の独立系・名店 21 店舗を抽出。食べログ単体に偏らないよう、<strong>Google マップ評価と食べログ総合を横断した 2 媒体基礎スコア（60%）</strong>と、食べログ直近最大 20 件の採点付きレビュー計 385 件に対する <strong>Beta-Binomial 経験ベイズ縮小推定（40%｜p₀ = 70.4%, m = 5）</strong> を統合した個人探索プロジェクトです。",
         heroMeta: `<span>分析対象：<strong>現役ランチ 21 店舗</strong>（参考・対象外 2 店）</span><span>観測レビュー総数：<strong>385 件</strong>（うち 4.0 以上 271 件）</span><span>企画・制作：<strong><a href="https://www.instagram.com/hiro__log/" target="_blank" rel="noopener">@hiro__log</a></strong></span>`,
         authorNote: `<div><strong class="serif" style="color:var(--gold);margin-right:8px;">🍣 実際の鮨好きとしての実食メモ（@hiro__log）</strong><span>神 8 のうち <strong>銀座 鼓空・鮨 桂太・鮨 和紀・鮨 野儀</strong> は訪問済み。データ順位とは別に、実食ベースの個人的なイチオシは <strong>鮨 野儀</strong> です。そして今回の分析結果を受けて、近日 <strong>銀座 鮨 守</strong> にも訪問予定（実食レポは Instagram にて公開予定）！</span></div>`,
@@ -711,14 +711,14 @@
         footerHtml: `Created for fun by <strong><a href="https://www.instagram.com/hiro__log/" target="_blank" rel="noopener">@hiro__log</a></strong> · 2026年12月時点の公開情報および観測データに基づく個人探索プロジェクト`
       },
       en: {
-        pageTitle: "Tokyo Counter Sushi Lunch · Empirical Bayes Dashboard | @hiro__log",
+        pageTitle: "Foodie Data Analyst @GAFA | Tokyo Counter Sushi Lunch Dashboard",
         langBtn: "🌐 日本語",
         themeToLight: "☀ Light Mode",
         themeToDark: "☾ Dark Mode",
-        pillRole: "Big-Tech Data Analyst Weekend Project",
+        pillRole: "Weekend Data Project · @hiro__log",
         pillBudget: "¥8k–¥15k · ~14+ Courses",
         pillAudit: "Active Lunch Audited · Dec 2026",
-        heroTitle: "Tokyo Counter Sushi Lunch<br />Empirical Bayes Exploration Dashboard",
+        heroTitle: "Foodie Data Analyst @GAFA<br />Tokyo Counter Sushi Lunch Dashboard",
         heroSub: "Screened 220+ Tokyo counter sushi spots across 5 districts and audited 21 active independent/notable lunch counters (¥8,000–¥15,000, ~14+ courses). To avoid relying on Tabelog alone, this model blends a <strong>dual-platform baseline integrating Google Maps and Tabelog (60%)</strong> with <strong>Beta-Binomial Empirical Bayes shrinkage on 385 most-recent rated reviews (40% | p₀ = 70.4%, m = 5)</strong>.",
         heroMeta: `<span>Cohort: <strong>21 Active Lunch Spots</strong> (2 ref/excluded)</span><span>Observed Reviews: <strong>385</strong> (271 rated ≥ 4.0)</span><span>Created by: <strong><a href="https://www.instagram.com/hiro__log/" target="_blank" rel="noopener">@hiro__log</a></strong></span>`,
         authorNote: `<div><strong class="serif" style="color:var(--gold);margin-right:8px;">🍣 Real Diner Notes (@hiro__log)</strong><span>I've already dined at 4 of the Top 8 (<strong>Ginza Kokuu, Sushi Keita, Sushi Kazuki, Sushi Nogi</strong>). Separate from the model scores, my personal favorite is <strong>Sushi Nogi</strong>. Inspired by these results, I'm visiting <strong>Ginza Sushi Mamoru</strong> next (review coming soon on Instagram)!</span></div>`,
